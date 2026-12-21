@@ -217,7 +217,7 @@ premio.addEventListener('click', e => { if (e.target === premio) premio.close() 
 export function mostrarPremio(n, celebrar=false) {
   const r=recompensas[n]
   if(!r||n>resumen().actual.n)return
-  const img='/guias-pdf/insignia-'+n+'.png', pdf='/guias-pdf/nivel-'+n+'.pdf'
+  const img='/guias-pdf/Insignia-AB-'+n+'.png', pdf='/guias-pdf/Guia-AB-'+n+'.pdf'
   premio.innerHTML=`<button type="button" class="ru-x" aria-label="Cerrar">${svg(ic.cerrar)}</button>
     <div class="ru-carta${quieto?' is-vuelta':''}">
     <div class="ru-cara ru-frente" aria-hidden="true"><small>Nivel ${n}</small><strong>¡Recompensa desbloqueada!</strong></div>

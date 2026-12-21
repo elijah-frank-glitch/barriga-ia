@@ -54,7 +54,7 @@ def text(c,x,y,s,size=12,font='Helvetica',limit=509,gray=0):
     return y
 def guide(n,g):
     level,xp,title,sub,nodes,steps,case,body,check,slug=g
-    c=Canvas(str(out/f'nivel-{n}.pdf'),pagesize=A4,invariant=1)
+    c=Canvas(str(out/f'Guia-AB-{n}.pdf'),pagesize=A4,invariant=1)
     c.setTitle(title+' | Andrés Barriga');c.setAuthor('Andrés Barriga · Ruta de práctica')
     text(c,42,794,'AB   /   ANDRÉS BARRIGA',11,'Helvetica-Bold')
     text(c,394,794,f'GUÍA  0{n-1}  /  05      {xp} XP',10,'Helvetica-Bold')
@@ -108,7 +108,7 @@ def badge(n,g):
     c.setFont('Helvetica',17);c.drawCentredString(300,70,f'{xp} XP alcanzados en la ruta AI Champion')
     c.setFont('Helvetica',12);c.drawCentredString(300,30,'Insignia de práctica    /    barriga-ia.vercel.app')
     c.showPage();c.save()
-    pdf=pdfium.PdfDocument(f.getvalue());pdf[0].render(scale=2).to_pil().save(out/f'insignia-{n}.png')
+    pdf=pdfium.PdfDocument(f.getvalue());pdf[0].render(scale=2).to_pil().save(out/f'Insignia-AB-{n}.png')
 if __name__=='__main__':
     for n,g in enumerate(guides,2):
         guide(n,g);badge(n,g)

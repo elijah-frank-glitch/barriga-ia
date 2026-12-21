@@ -74,7 +74,7 @@ function finish(key){
   dialog.classList.toggle('es-final',!next)
   $('.lab-juego').innerHTML=`<div class="lab-fin"><small>${done?'Práctica repetida':'¡Resuelto! +'+xp+' XP'}</small>
    <div class="marcador"><strong>${after.xp} XP</strong>
-    <img src="/guias-pdf/insignia-${pass}.png" width="82" height="82" alt="Nivel ${pass} · ${after.actual.nombre}"></div>
+    <img src="/guias-pdf/Insignia-AB-${pass}.png" width="82" height="82" alt="Nivel ${pass} · ${after.actual.nombre}"></div>
    <meter aria-label="Progreso de la ruta" min="0" max="250" value="${Math.min(250,after.xp)}"></meter>
    <p>${key==='uso'?filters[scenario].lesson:key==='voz'?voices[speaker][2]:lessons[key]}</p>
    ${pass>1?button((pass>before.actual.n?'Descargar':'Ver')+' guía PDF e insignia PNG ↓','data-unlock'):''}
