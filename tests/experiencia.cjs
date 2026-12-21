@@ -123,6 +123,29 @@ async function comprobar(p,width) {
   assert.match(await p.innerText('.aviso-piloto'),/completado/)
   console.log(width+' px · 5 actividades, 250 XP sin duplicar, 5 PNG y PDF, dos precios, piloto y progreso OK')
 }
+async function escenas(p,width){
+  // El portal ocupa la pantalla, cada práctica dibuja su propio espacio y las ofertas llevan precio de prueba.
+  await p.goto(site+'/')
+  assert.equal(await p.locator('.v-oferta:visible').count(),3)
+  await p.evaluate(()=>scrollTo({top:document.querySelector('.gaceta').offsetTop,behavior:'instant'}))
+  await p.waitForSelector('.compa.is-on')
+  await p.click('.gaceta .acciones [data-lab=prensa]')
+  const huellas=new Set()
+  for(const k of ['empresa','prensa','publicacion','uso','voz']){
+    await p.click('[data-select-stage="'+k+'"]')
+    await p.waitForTimeout(400)
+    const caja=await p.locator('.laboratorio').boundingBox()
+    assert(caja.width>=width-20&&caja.height>=840,'portal completo en '+k)
+    huellas.add(await p.evaluate(()=>document.querySelector('.universo').toDataURL().length))
+  }
+  assert.equal(huellas.size,5)
+  await p.click('.laboratorio .lab-close')
+  await p.goto(site+'/cursos')
+  assert.equal(await p.locator('.boleto i.on').count(),5)
+  await p.goto(site+'/datos');assert.equal(await p.locator('.cinta').count(),1)
+  await p.goto(site+'/contacto');await p.fill('#need','Reducir el tiempo de los informes de ventas');assert.equal(await p.locator('.avion').count(),1)
+  console.log(width+' px · portales, acompañante, ofertas y escenas secundarias OK')
+}
 async function variantes(p){
   await p.goto(site+'/#casos')
   const close=()=>p.click('.laboratorio .lab-close')
@@ -179,7 +202,7 @@ async function run(){
     // ANCHO=375 o ANCHO=1366 permite repartir la prueba en dos procesos.
     for(const width of process.env.ANCHO?[Number(process.env.ANCHO)]:[375,1366]){
       const p=await visit(b,width,{reducedMotion:width<500?'reduce':'no-preference'})
-      try{ await comprobar(p,width); await variantes(p) }
+      try{ await comprobar(p,width); await escenas(p,width); await variantes(p) }
       catch(e){
         console.log(p.url(),(await p.locator('dialog[open]').last().innerText({timeout:600}).catch(()=>'' )).slice(-340))
         throw e

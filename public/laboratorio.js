@@ -1,4 +1,5 @@
 import {ganar,resumen,mostrarPremio,descuento,cursos} from './ruta.js'
+import {universo} from './universo.js'
 
 const stages = [
   ['empresa','Conecta el proceso',30,'El primer paso es decidir qué dato entra y quién valida lo que sale.','/casos/empresas','biomar-sm'],
@@ -22,6 +23,10 @@ const dialog=document.createElement('dialog')
 dialog.className='laboratorio'
 dialog.setAttribute('aria-labelledby','lab-title')
 document.body.append(dialog)
+const espacio=universo(dialog)
+const dolares=c=>new Intl.NumberFormat('es-EC',{style:'currency',currency:'USD'}).format(c/100)
+// Mismos precios ficticios de piloto.js, en centavos.
+const rebajado=base=>base-Math.round(base*descuento(resumen().xp)/100)
 let org='uees', scenario=0, speaker='anthony'
 const filters=[
  {question:'Marca las dos filas con el mismo código.',prompt:'Pedidos ficticios · Compara los códigos, no los importes.',rows:[['A17','$12'],['B09','$23'],['C04','$15'],['A17','$19'],['D23','$23']],solution:'0,3',hint:'Revisa dónde aparece A17.',source:'/casos/empresas#biomar',image:'equipo-sm',lesson:'Compara fechas e importes antes de eliminar una fila marcada.'},
@@ -44,14 +49,20 @@ function refresh(){
     b.classList.toggle('hecho',earned(b.dataset.lab))
     b.title=earned(b.dataset.lab)?'Práctica completada. Puedes repetirla.':'Abrir práctica'
   })
+  document.querySelectorAll('.vitrina-lista .v-titulo').forEach(t=>{
+    let tag=t.querySelector('.v-oferta')
+    if(!tag){tag=document.createElement('span');tag.className='v-oferta';t.append(tag)}
+    tag.hidden=!descuento(xp)
+    tag.innerHTML='<s>'+dolares(1200)+'</s> '+dolares(rebajado(1200))+' <small>precio ficticio</small>'
+  })
   document.querySelectorAll('[data-ganado]').forEach(b=>{
     b.textContent=xp?xp+' XP · '+descuento(xp)+' % de descuento simulado':'Prueba una lección o simula tu compra'
   })
 }
 function recommendedCourses(){
-  return '<div class="lab-cursos"><b>Elige tu piloto</b>'+Object.entries(cursos).map(([id,c])=>
-     '<a href="/cursos?tema='+id+'#opciones">'+c.nombre+' ↗</a>'
-   ).join('')+'</div>'
+  return '<div class="lab-cursos"><b>Tu catálogo, con '+descuento(resumen().xp)+' % menos</b>'+Object.entries(cursos).map(([id,c])=>
+     '<a href="/cursos?tema='+id+'#opciones"><i class="arte-'+id+'" aria-hidden="true"></i><em>'+c.nombre+'</em><span><s>'+dolares(1200)+'</s> '+dolares(rebajado(1200))+'</span></a>'
+   ).join('')+'<small>Precios ficticios. No se realiza ningún cobro.</small></div>'
 }
 function finish(key){
   const [,,xp]=stages.find(s=>s[0]===key), before=resumen(), done=earned(key)
@@ -59,6 +70,8 @@ function finish(key){
   const after=resumen()
   const next=stages.find(s=>!earned(s[0]))
   const pass=after.actual.n
+  espacio.avanzar(1,2.4)
+  dialog.classList.toggle('es-final',!next)
   $('.lab-juego').innerHTML=`<div class="lab-fin"><small>${done?'Práctica repetida':'¡Resuelto! +'+xp+' XP'}</small>
    <div class="marcador"><strong>${after.xp} XP</strong>
     <img src="/guias-pdf/insignia-${pass}.png" width="82" height="82" alt="Nivel ${pass} · ${after.actual.nombre}"></div>
@@ -92,6 +105,7 @@ function startCompany(){
     if(+b.dataset.pieza!==n)return message(['Primero necesitas la entrada.','Prepara o verifica los datos antes de usarlos.','Elige la operación que produce el resultado.','Cierra con la revisión.'][n])
     const cell=$$('.cables li')[n]
     cell.textContent=items[n++];cell.classList.add('on');b.disabled=true;message('')
+    espacio.avanzar(n/items.length)
     if(n===items.length)finish('empresa')
   })
 }
@@ -109,6 +123,7 @@ function startPress(){
     $$('[data-truth]').forEach(b=>b.onclick=()=>{
       if(Boolean(Number(b.dataset.truth))!==claims[i][1])return message(claims[i][2]+' Intenta de nuevo.')
       const note=claims[i][2]
+      espacio.avanzar((i+1)/claims.length)
       if(++i===claims.length)return finish('prensa')
       render();message('Bien. '+note)
       $('.prensa-voto button').focus({preventScroll:true})
@@ -124,7 +139,7 @@ function startReport(){
     <input aria-label="Diferencia en puntos" type="range" min="0" max="100" step="5" value="0"></label>
     <output>0,00 puntos</output>${button('Verificar diferencia','data-verify')}<p role="status" class="lab-status"></p>`
   const input=$('input')
-  input.oninput=()=>{$('output').textContent=(Number(input.value)/100).toFixed(2).replace('.',',')+' puntos'}
+  input.oninput=()=>{espacio.avanzar(Number(input.value)/100,.15);$('output').textContent=(Number(input.value)/100).toFixed(2).replace('.',',')+' puntos'}
   $('[data-verify]').onclick=()=>input.value==='50'?finish('publicacion'):message('Resta 4,54 a 5,04. Mueve el control '+(+input.value<50?'a la derecha.':'a la izquierda.'))
 }
 function startFilter(){
@@ -132,7 +147,7 @@ function startFilter(){
   $('.lab-juego').innerHTML=`<h3>${f.question}</h3><p>${f.prompt}</p>
   <div class="filas">${f.rows.map(([id,v],i)=>button('<span>'+flat(i+1)+'</span><b>'+id+'</b><span>'+v+'</span>','aria-pressed="false" data-row-id="'+i+'"')).join('')}</div>
   ${button('Verificar selección','data-filter')}<p role="status" class="lab-status"></p>`
-  $$('[data-row-id]').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true')))
+  $$('[data-row-id]').forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));espacio.avanzar($$('.filas [aria-pressed=true]').length/f.rows.length,.5)})
   $('[data-filter]').onclick=()=>$$('.filas [aria-pressed=true]').map(b=>b.dataset.rowId).join()===f.solution?finish('uso'):message(f.hint)
 }
 function startBrief(){
@@ -190,6 +205,7 @@ function startRobot(){
     const v=batch[n][1], correct=Number.isFinite(v)&&v>=0&&v<=10
     if(Boolean(+b.dataset.bot)!==correct)return message(correct?'Esta nota está dentro de la escala.':'Una nota vacía o fuera de escala se aparta.')
     if(++n===batch.length)return finish('voz')
+    espacio.avanzar(n/batch.length)
     message(correct?'Lista para revisión.':'Excepción apartada.');row()
   })
 }
@@ -210,6 +226,7 @@ function openStage(key){
   }
   $('audio')?.pause()
   dialog.dataset.stage=key
+  dialog.classList.remove('es-final')
   dialog.innerHTML=`<div class="lab-bar"><strong>AB / Práctica guiada</strong>
    <button class="lab-close" aria-label="Cerrar práctica">×</button></div>
    <div class="lab-body">
@@ -224,6 +241,8 @@ function openStage(key){
   $$('[data-select-stage]').forEach(b=>b.onclick=()=>openStage(b.dataset.selectStage))
   ;({empresa:startCompany,prensa:startPress,publicacion:startReport,uso:startFilter,voz:startVoice})[key]()
   if(!dialog.open)dialog.showModal()
+  espacio.abrir(key)
+  if($('audio'))espacio.escuchar($('audio'))
   const nav=$('nav'),active=$('nav [aria-pressed=true]')
   nav.scrollLeft=active.offsetLeft-nav.offsetLeft-(nav.clientWidth-active.offsetWidth)/2
   $('.lab-close').focus({preventScroll:true})
@@ -234,6 +253,10 @@ dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()})
 document.querySelectorAll('[data-lab]').forEach(b=>{
   b.hidden=false
   b.onclick=()=>{
+    // El portal se abre desde el botón que se pulsó.
+    const r=b.getBoundingClientRect()
+    dialog.style.setProperty('--px',Math.round(r.left+r.width/2)+'px')
+    dialog.style.setProperty('--py',Math.round(r.top+r.height/2)+'px')
     const pin=document.querySelector('[data-org][aria-pressed=true]')
     const client=b.dataset.client||['uees','biomar','chilenita','expoplaza'][pin?.dataset.org]
     org=Object.hasOwn(companies,client)?client:'uees'

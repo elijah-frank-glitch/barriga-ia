@@ -18,6 +18,11 @@ export function piloto(offer){
  box.setAttribute('aria-labelledby','compra-title')
  box.className='caja-demo'
  document.body.append(box)
+ const boleto=document.createElement('div')
+ boleto.className='boleto'
+ boleto.setAttribute('aria-hidden','true')
+ boleto.innerHTML='<strong></strong><span>descuento de prueba</span><div>'+'<i></i>'.repeat(5)+'</div>'
+ offer.firstElementChild.append(boleto)
  const get=()=>{
    const all=offer.querySelector('[data-plan=catalogo]').getAttribute('aria-pressed')==='true'
    const name=all?'Catálogo de tres minicursos':select.selectedOptions[0].textContent
@@ -29,6 +34,8 @@ export function piloto(offer){
  }
  function update(){
    const {xp,pct,total}=get()
+   boleto.firstChild.textContent=pct+' %'
+   boleto.querySelectorAll('i').forEach((el,i)=>el.classList.toggle('on',i<pct/5))
    note.textContent='Precio ficticio '+dinero(total)+' · '+(pct?xp+' XP · '+pct+' % de descuento':'Desde 30 XP tienes un descuento de prueba')
  }
  offer.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',update))

@@ -21,6 +21,16 @@ La referencia del 21 de diciembre fue la versión B publicada en barriga-ia.verc
 - `public/piloto.js` simula la compra y abre el curso de prueba. Los precios son ficticios, no se piden datos y no hay cobros. Al ampliar el catálogo, mantener estos avisos hasta contar con precios reales.
 - `tests/experiencia.cjs` recorre las prácticas, las descargas, la compra y las variantes. Con `ANCHO=375` y `ANCHO=1366` se puede repartir en dos procesos. Con `CAPTURES=carpeta/` guarda capturas.
 
+## Portales y escenas
+
+- `public/universo.js` dibuja el espacio de cada práctica en un lienzo: flujo, imprenta, relieve, hoja y eco. `avanzar(0..1)` hace que la escena responda a los aciertos. En la práctica de voz, las ondas siguen el volumen del testimonio.
+- `public/escenas.js` reúne el movimiento de cada página: Andrés acompaña la lectura, los casos se dibujan con puntos, 495 puntos forman la cifra del taller, las cifras de `/datos` avanzan con el scroll, `/servicios` cambia de foto y `/contacto` pliega un avión.
+- `public/portal.css` se carga al final y contiene los estilos de esta etapa.
+- Al elegir una empresa en el mapa, la cámara baja a su zona durante unos segundos (`refresh.volar` en guayas.js).
+- El precio ficticio de 12 dólares aparece en `laboratorio.js` y en `piloto.js`. Si cambia, actualizar ambos.
+- Metroexpress, Nowsa y Alimentos SanMateo muestran su nombre porque no se encontró un logo oficial. Para usarlo, añadir `media/logo-<id>.webp` y reemplazar el `rotulo` de `empresaVisual`.
+- Con movimiento reducido o sin JavaScript, el contenido se lee igual.
+
 ## Trazabilidad adicional
 
 Las carpetas numeradas corresponden al material compartido para la hackathon. Los documentos originales, registros individuales y precios se excluyen del sitio.

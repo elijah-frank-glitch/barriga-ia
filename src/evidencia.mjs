@@ -51,7 +51,7 @@ function empresaVisual(id,n){
   nowsa:`<div class="equipo-dot">${Array.from({length:16},(_,i)=>`<i style="--t:${i}"></i>`).join('')}</div><b>→ 2</b>`,
   sanmateo:`<div class="red"><b>5+</b>${Array.from({length:5},(_,i)=>`<i style="--t:${i}"></i>`).join('')}</div>`
  }
- return `<div class="caso-arte ${id}">${caso?.image?photo(caso.image,caso.alt):''}${caso?`<img class="flotante" src="/media/logo-${id}.webp" alt="${n}">`:`<div class="esquema" aria-hidden="true">${arte[id]}</div><span>Ilustración del caso</span>`}</div>`
+ return `<div class="caso-arte ${id}">${caso?.image?photo(caso.image,caso.alt):''}${caso?`<img class="flotante" src="/media/logo-${id}.webp" alt="${n}">`:`<div class="esquema" aria-hidden="true">${arte[id]}</div><b class="flotante rotulo" aria-hidden="true">${n}</b><span>Ilustración del caso</span>`}</div>`
 }
 export const empresas={
  path:'/casos/empresas',title:'Casos de consultoría y capacitación en IA en Ecuador | Andrés Barriga',heading:'IA aplicada en empresas de Ecuador',

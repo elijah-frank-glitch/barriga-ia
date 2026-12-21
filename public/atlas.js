@@ -22,6 +22,7 @@ function show(index, recenter = true) {
   document.querySelector('[data-position]').textContent = '0' + (current+1) + ' / 0' + pins.length
   document.querySelectorAll('.zona a').forEach((a,i)=>a.hidden=i!==current)
   if (recenter && !canvas.hidden) centerMap()
+  if (recenter) refresh?.volar(current)
   refresh?.()
 }
 pins.forEach((a,i) => {

@@ -1,0 +1,154 @@
+/* Portales de práctica y escenas propias de cada página. Se carga al final. */
+
+/* ---------- Portal ---------- */
+.laboratorio{width:100vw;height:100dvh;max-height:none;background:#070707;color:#fff;overflow:hidden auto}
+.laboratorio[open]{display:grid;grid-template-rows:auto 1fr auto;animation:abrir-portal .95s cubic-bezier(.7,0,.15,1)}
+@keyframes abrir-portal{from{clip-path:circle(0 at var(--px,50%) var(--py,50%))}to{clip-path:circle(150vmax at var(--px,50%) var(--py,50%))}}
+.universo{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.lab-bar,.lab-body,.laboratorio nav{position:relative;z-index:1}
+.lab-bar{position:sticky;z-index:3;background:linear-gradient(#070707e6,transparent)}
+.lab-close{color:#fff;background:#0009;cursor:pointer}
+.lab-close:hover{background:#fff;color:#111}
+.lab-body{overflow-x:clip;grid-template-columns:44% 56%;min-height:0;align-items:stretch}
+.lab-evidencia{background:none;align-items:end}
+.lab-evidencia:after{display:none}
+.lab-evidencia img{inset:auto;left:9%;top:3%;width:min(66%,46vh);height:auto;aspect-ratio:1;border-radius:50%;border:1px solid #fff9;outline:1px solid #fff3;outline-offset:14px;z-index:-1;animation:ventana-gira 1.1s var(--suave) .2s backwards}
+.lab-evidencia img[src*="logo-"]{background:#fff;padding:9%}
+.lab-evidencia .fondo-grafico{inset:auto;left:9%;top:3%;width:min(66%,46vh);aspect-ratio:1;border-radius:50%;border:1px solid #fff9;place-items:center;align-items:center;justify-content:center;text-align:center;padding:8%;font-size:clamp(26px,3vw,48px);z-index:-1}
+@keyframes ventana-gira{from{transform:scale(.1) rotate(-120deg);opacity:0}}
+.lab-evidencia>div:not(.fondo-grafico){text-shadow:0 2px 18px #000,0 0 3px #000;max-width:34em;position:relative;isolation:isolate}
+.lab-evidencia>div:not(.fondo-grafico):before{content:'';position:absolute;inset:-34px -46px;z-index:-1;background:radial-gradient(closest-side,#070707f2 45%,#07070700)}
+.lab-evidencia h2{font-size:clamp(38px,4.8vw,78px)}
+.lab-juego{justify-self:center;width:min(92%,640px);background:#fff;color:#111;border-radius:6px;padding:clamp(24px,3vw,46px);box-shadow:0 40px 120px #000c;margin-block:12px}
+.laboratorio nav{background:#070707b8;border-top:1px solid #fff3;backdrop-filter:blur(8px)}
+.laboratorio nav button{background:#ffffff1f;color:#fff;cursor:pointer;transition:background .25s}
+.laboratorio nav button:hover{background:#ffffff47}
+.laboratorio nav [aria-pressed=true],.laboratorio nav [aria-pressed=true]:hover{background:#fff;color:#111}
+
+/* Una entrada distinta para cada práctica. */
+.laboratorio[data-stage=empresa] .lab-juego{animation:entra-riel .8s var(--suave) .35s backwards}
+.laboratorio[data-stage=prensa] .lab-juego{animation:entra-hoja .95s var(--suave) .3s backwards}
+.laboratorio[data-stage=publicacion] .lab-juego{animation:entra-relieve .9s var(--suave) .35s backwards;transform-origin:50% 100%}
+.laboratorio[data-stage=uso] .lab-juego{animation:entra-celdas .9s steps(9) .3s backwards}
+.laboratorio[data-stage=voz] .lab-juego{animation:entra-eco .9s var(--suave) .35s backwards}
+@keyframes entra-riel{from{transform:translateX(60%);opacity:0}}
+@keyframes entra-hoja{from{transform:translateY(-70%) rotate(-24deg) scale(.5);opacity:0}}
+@keyframes entra-relieve{from{transform:perspective(900px) rotateX(-78deg);opacity:0}}
+@keyframes entra-celdas{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes entra-eco{from{clip-path:circle(0 at 0 50%)}to{clip-path:circle(150% at 0 50%)}}
+
+/* Al completar la ruta, las ofertas salen del portal. */
+.es-final .lab-juego{width:min(94%,760px)}
+.lab-cursos{align-items:stretch;gap:10px;perspective:900px}
+.lab-cursos b{font-size:clamp(22px,2vw,30px);letter-spacing:-.05em}
+.lab-cursos a{flex:1 1 150px;padding:0 0 12px;overflow:hidden;font-size:17px;font-weight:600;display:grid;gap:5px;text-align:left;animation:abre-oferta .8s var(--suave) .25s backwards;transition:transform .35s var(--suave),background .25s,color .25s}
+.lab-cursos a:nth-of-type(2){animation-delay:.4s}.lab-cursos a:nth-of-type(3){animation-delay:.55s}
+.lab-cursos a:hover{transform:translateY(-7px) rotate(-1deg)}
+.lab-cursos a>*{margin-inline:12px}
+.lab-cursos a i{margin:0 0 5px;height:86px;background:#ececec}
+.lab-cursos i.arte-reuniones{background:linear-gradient(#111 0 0) 18px 22px/46% 5px,linear-gradient(#888 0 0) 18px 38px/62% 5px,linear-gradient(#888 0 0) 18px 54px/34% 5px,#ececec;background-repeat:no-repeat}
+.lab-cursos i.arte-excel{background:linear-gradient(#111 0 0) 25% 22px/24% 20px no-repeat,linear-gradient(#111 0 0) 25% 64px/24% 20px no-repeat,repeating-linear-gradient(90deg,#bbb 0 1px,transparent 1px 25%),repeating-linear-gradient(#bbb 0 1px,transparent 1px 21px),#ececec}
+.lab-cursos i.arte-proyectos{background:radial-gradient(circle at 50% 50%,#ececec 0 19px,transparent 20px),conic-gradient(from 0deg at 50% 50%,#111 0 68%,#bbb 0) 50% 50%/62px 62px no-repeat,#ececec;-webkit-mask:none}
+.lab-cursos em{font-style:normal}
+.lab-cursos span{font-size:15px;font-weight:650}.lab-cursos s,.v-oferta s{opacity:.55;font-weight:450}
+.lab-cursos>small{flex-basis:100%;text-transform:none;letter-spacing:0;color:#555;font-size:13px}
+@keyframes abre-oferta{from{transform:rotateY(82deg) translateY(30px);opacity:0}}
+.v-oferta{display:block;font-size:17px;letter-spacing:-.02em;font-weight:620;margin-top:4px}
+.v-oferta[hidden]{display:none}
+.v-oferta small{font-size:13px;font-weight:450;opacity:.7}
+
+@media(min-width:841px){
+ .lab-body{align-content:center}
+ .lab-evidencia{min-height:min(74vh,720px)}
+}
+@media(max-width:840px){
+ .laboratorio[open]{align-content:start}
+ .lab-evidencia{min-height:208px;padding:12px 20px 16px;align-items:end}
+ .lab-evidencia img,.lab-evidencia .fondo-grafico{left:auto;right:16px;top:0;width:88px;font-size:13px;outline-offset:7px}
+ .lab-evidencia h2{font-size:33px;padding-right:96px}
+ .lab-evidencia>div:not(.fondo-grafico):before{inset:-14px -20px;background:linear-gradient(90deg,#070707e8 45%,#07070700 76%);z-index:-2}
+ .lab-evidencia>div:not(.fondo-grafico){max-width:none}
+ .lab-juego{width:auto;margin:0 12px 14px;padding:20px 16px}
+ .lab-cursos a{flex:1 1 100%;grid-template-columns:86px 1fr auto;align-items:center;padding:0}
+ .lab-cursos a i{height:62px;margin:0}
+}
+
+/* ---------- Portada: retrato con profundidad ---------- */
+.principal-foto{transform:translate(calc(var(--x,0)*-22px),calc(var(--avance,0)*22% + var(--y,0)*-14px)) scale(calc(1.05 + var(--avance,0)*.42));transition:transform .18s linear}
+.identidad{clip-path:inset(0 calc(var(--avance,0)*9%) calc(var(--avance,0)*12%) 0 round 0 0 calc(var(--avance,0)*180px) 0)}
+.firma{transform:translate(calc(var(--x,0)*16px),calc(var(--avance,0)*-130px))}
+
+/* Andrés acompaña la lectura. */
+.compa{position:fixed;left:10px;bottom:20px;z-index:60;width:66px;height:66px;padding:0;border:0;border-radius:50%;background:#111;cursor:pointer;transform:translateY(-46vh) scale(3.4);opacity:0;visibility:hidden;transition:transform .85s cubic-bezier(.2,.8,.2,1),opacity .4s,visibility 0s .5s}
+.compa.is-on{transform:none;opacity:1;visibility:visible;transition-delay:0s}
+.compa img{position:absolute;inset:5px;width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:32% 12%}
+.compa svg{position:absolute;inset:0;width:66px;height:66px;rotate:-90deg}
+.compa circle{fill:none;stroke:#bbb;stroke-width:4}
+.compa .compa-p{stroke:#111;stroke-width:6;stroke-dasharray:var(--lee,0) 100}
+.compa.en-oscuro circle{stroke:#555}.compa.en-oscuro .compa-p{stroke:#fff}
+.compa i{position:absolute;right:-5px;bottom:-3px;width:26px;height:26px;border-radius:50%;background:#fff;display:flex;gap:2px;align-items:center;justify-content:center;box-shadow:0 3px 12px #0004}
+.compa i b{width:2.5px;height:12px;background:#111;border-radius:2px;animation:habla .9s ease-in-out infinite alternate}
+.compa i b:nth-child(2){animation-delay:-.5s}.compa i b:nth-child(3){animation-delay:-.2s}.compa i b:nth-child(4){animation-delay:-.7s}
+@keyframes habla{from{transform:scaleY(.3)}to{transform:scaleY(1.15)}}
+.compa>span{position:absolute;left:76px;top:50%;translate:0 -50%;background:#111;color:#fff;border-radius:30px;padding:8px 14px;font-size:14px;font-weight:600;white-space:nowrap;opacity:0}
+.compa>span:empty{display:none}
+.compa.is-cambio>span{animation:rotulo 2.6s var(--suave)}
+.compa:is(:hover,:focus-visible)>span{opacity:1;animation:none}
+.en-oscuro>span{background:#fff;color:#111}
+@keyframes rotulo{0%{opacity:0;transform:translateX(-22px)}14%,80%{opacity:1;transform:none}100%{opacity:0}}
+@media(max-width:760px){
+ .compa{left:auto;right:10px;width:52px;height:52px;bottom:14px}
+ .compa svg{width:52px;height:52px}.compa img{inset:4px;width:44px;height:44px}
+ .compa i{width:20px;height:20px;right:auto;left:-5px}.compa>span{left:auto;right:62px;font-size:13px}
+ body:has(.ru-dock.is-on) .compa{bottom:88px}
+}
+
+/* Casos: el dibujo ocupa el espacio y cambia con cada tarea. */
+.mini-plano.vivo{position:relative;width:100%;aspect-ratio:2.1;padding:0}
+.mini-plano.vivo svg{visibility:hidden;position:absolute}
+.plano-vivo{position:absolute;inset:0;width:100%;height:100%}
+.mesa .mini-actividad{justify-items:stretch}
+.mesa .mini-actividad .launch{justify-self:start}
+@media(max-width:760px){.mesa .mini-actividad{grid-template-columns:1fr}.mini-plano.vivo{max-width:none}}
+
+/* Empresas sin logotipo disponible: su nombre flota sobre el dibujo. */
+.caso-arte .rotulo{position:absolute;right:6%;top:8%;background:#fff;color:#111;padding:10px 16px;font-size:clamp(17px,1.7vw,27px);letter-spacing:-.045em;font-weight:640;border-radius:3px;box-shadow:0 5px 26px #0006;transform:translate(calc(var(--x,0)*-38px),calc(var(--y,0)*-38px));transition:transform .4s var(--suave)}
+
+/* 495 participantes, 495 puntos. */
+.marca-hito strong.vivo{position:relative;color:transparent;display:block}
+.hito-vivo{position:absolute;inset:-6% -4%;width:108%;height:112%}
+
+/* Datos: dos filas que cruzan en sentido contrario. */
+.cinta{overflow:clip;background:#0b0b0b;color:#fff;padding:26px 0;margin-bottom:46px}
+.cinta div{display:flex;width:max-content;gap:clamp(34px,5vw,80px);transform:translateX(calc(var(--v,.3)*-38%));will-change:transform}
+.cinta div+div{transform:translateX(calc(-48% + var(--v,.3)*38%));opacity:.36;margin-top:6px}
+.cinta span{display:flex;align-items:baseline;gap:12px;white-space:nowrap;font-size:18px}
+.cinta b{font-size:clamp(54px,8vw,124px);font-weight:480;letter-spacing:-.08em;line-height:1}
+.cinta div+div b{color:transparent;-webkit-text-stroke:1.2px #fff}
+
+/* Servicios: la foto se abre como una persiana. */
+.ventana{position:relative;aspect-ratio:1.22;margin-top:34px;overflow:hidden;background:#111}
+.ventana img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);transform:scale(1.25);transition:clip-path .75s cubic-bezier(.7,0,.15,1),transform 1.1s var(--suave)}
+.ventana img.is-on{clip-path:inset(0);transform:none}
+
+/* Contacto: avión de papel. */
+.avion{margin-top:26px;color:#111}
+.avion svg{width:min(100%,520px);overflow:visible;display:block}
+.avion path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--k,.12)*100);transition:stroke-dashoffset .5s}
+.avion .ruta{stroke:#8b8b8b;stroke-width:1.6}
+.avion.sale g{animation:despega 1.7s cubic-bezier(.6,0,.9,.4) forwards}
+@keyframes despega{30%{transform:translate(-26px,16px)}100%{transform:translate(150%,-130%) rotate(-12deg)}}
+
+/* Cursos: boleto que se perfora con cada nivel. */
+.boleto{margin-top:34px;background:#fff;color:#111;border-radius:6px;padding:22px 26px;width:min(100%,400px);transform:rotate(-3deg);-webkit-mask:radial-gradient(circle 13px at 0 50%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 13px at 100% 50%,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 13px at 0 50%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 13px at 100% 50%,#0000 98%,#000) 100% 0/51% 100% no-repeat;transition:transform .5s var(--suave)}
+.ac-offer:hover .boleto{transform:rotate(1.5deg) translateY(-6px)}
+.boleto strong{display:block;font-size:clamp(66px,7vw,112px);line-height:.95;letter-spacing:-.085em;font-weight:500}
+.boleto span{font-size:15px}
+.boleto div{display:flex;gap:12px;border-top:2px dashed #aaa;margin-top:16px;padding-top:16px}
+.boleto i{width:26px;height:26px;border-radius:50%;border:1.5px solid #999;transition:background .3s,scale .5s var(--suave)}
+.boleto i.on{background:#0a0a0a;border-color:#0a0a0a;scale:1.12}
+
+@media(prefers-reduced-motion:reduce){
+ .compa,.ventana img,.principal-foto{transition:none}
+ .identidad{clip-path:none}
+}

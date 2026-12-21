@@ -13,7 +13,11 @@ export function ciudad(canvas,pins,selected,quiet){
   const spin=document.querySelector('[data-spin]')
   const heading=document.querySelector('[data-bearing]')
   let angle=-.26, moving=!quiet.matches, visible=false, last=0, frame=0, drag=null
+  let zoom=1, fx=0, fy=0, zt=1, tx=0, ty=0, nace=0, vuelta=0
+  const lugar=i=>[(zones[i][0]+79.855)*2000/.216,-(zones[i][1]+2.174)*2000/.216]
+  const dentro=(a,b)=>((a-500)/427)**2+((b-505)/297)**2<1
   function project(x,y,c,s){
+    x=(x-fx)*zoom;y=(y-fy)*zoom
     return [(x*c-y*s)*.429+500,(x*s+y*c)*.298+505]
   }
   function refresh(){
@@ -23,6 +27,10 @@ export function ciudad(canvas,pins,selected,quiet){
     frame=0
     if(!visible||canvas.hidden)return
     if(t-last<40 && moving && !drag)return refresh()
+    if(!nace)nace=t
+    const viaja=Math.abs(zt-zoom)>.002||Math.abs(tx-fx)+Math.abs(ty-fy)>.4
+    if(quiet.matches){zoom=zt;fx=tx;fy=ty}
+    else if(viaja){const k=1-Math.pow(.9965,Math.min(60,t-last||16));zoom+=(zt-zoom)*k;fx+=(tx-fx)*k;fy+=(ty-fy)*k}
     if(moving&&!drag)angle+=Math.min(t-last,65)*.000128
     last=t
     const c=Math.cos(angle),s=Math.sin(angle)
@@ -38,14 +46,25 @@ export function ciudad(canvas,pins,selected,quiet){
     ctx.beginPath();ctx.arc(0,18,427,0,Math.PI*2);ctx.fill()
     ctx.rotate(angle)
     ctx.beginPath();ctx.arc(0,0,427,0,Math.PI*2);ctx.clip()
+    ctx.scale(zoom,zoom);ctx.translate(-fx*.429,-fy*.429)
     ctx.drawImage(map,-429,-429,858,858)
     ctx.restore()
     // Volúmenes de maqueta, sin atribuir alturas a edificios reales.
+    const [ox,oy]=lugar(selected()), onda=quiet.matches?-999:(t%5200)/5200*1500, esc=Math.sqrt(zoom)
     for(const [x,y,h] of blocks){
-      const [a,b]=project(x,y,c,s),w=4+h*.035, height=h*.34
+      const [a,b]=project(x,y,c,s)
+      if(!dentro(a,b))continue
+      const d=Math.hypot(x-ox,y-oy), crece=quiet.matches?1:Math.min(1,Math.max(0,(t-nace-d*1.1)/700))
+      const w=(4+h*.035)*esc, height=h*.34*esc*crece*(1+1.5*Math.exp(-(((d-onda)/70)**2)))
       ctx.fillStyle='#626262';ctx.fillRect(a,b-height,w,height)
       ctx.fillStyle='#aaa';ctx.fillRect(a,b-height,w*.52,height)
       ctx.fillStyle='#fff';ctx.fillRect(a,b-height,w,2.4)
+    }
+    if(onda>0){
+      const [a,b]=project(ox,oy,c,s)
+      ctx.save();ctx.beginPath();ctx.ellipse(500,505,427,297,0,0,Math.PI*2);ctx.clip()
+      ctx.beginPath();ctx.ellipse(a,b,onda*.429*zoom,onda*.298*zoom,0,0,Math.PI*2)
+      ctx.strokeStyle='rgba(17,17,17,'+Math.max(0,.55-onda/1500*.55)+')';ctx.lineWidth=2.4;ctx.stroke();ctx.restore()
     }
     ctx.beginPath()
     ctx.ellipse(500,505,444,310,0,0,Math.PI*2)
@@ -63,8 +82,8 @@ export function ciudad(canvas,pins,selected,quiet){
     const tapado=pins.some(p=>Math.abs((p.offsetLeft+p.offsetWidth/2)*scale-nx)<p.offsetWidth*scale/2+16&&Math.abs((p.offsetTop+p.offsetHeight/2)*scale-ny)<p.offsetHeight*scale/2+16)
     if(!tapado)ctx.fillText('N',nx,ny+6)
     for(const i of [0,1,2,3].sort((a,b)=>Number(a===selected())-Number(b===selected()))){
-      const [lng,lat]=zones[i]
-      const [x,y]=project((lng+79.855)*2000/.216,-(lat+2.174)*2000/.216,c,s)
+      const [x,y]=project(...lugar(i),c,s)
+      if(!dentro(x,y))continue
       const pin=pins[i], main=i===selected()
       const a=(pin.offsetLeft+pin.offsetWidth/2)*scale,b=(pin.offsetTop+pin.offsetHeight/2)*scale
       ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y-40);ctx.lineTo(a,b)
@@ -74,7 +93,7 @@ export function ciudad(canvas,pins,selected,quiet){
       if(main){ctx.beginPath();ctx.arc(x,y,20,0,Math.PI*2);ctx.strokeStyle='#111';ctx.lineWidth=2;ctx.stroke()}
     }
     heading.textContent=String((Math.round(360+angle*180/Math.PI)%360+360)%360).padStart(3,'0')+'°'
-    if(moving)refresh()
+    if(moving||viaja||(!quiet.matches&&t-nace<2600))refresh()
   }
   function setMotion(on){
     moving=on
@@ -102,5 +121,11 @@ export function ciudad(canvas,pins,selected,quiet){
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()}).observe(scene)
   map.onload=()=>{canvas.classList.add('loaded');refresh()}
   map.src='/media/guayas.webp'
+  // Al elegir una empresa la cámara baja a su zona y luego vuelve a mostrar la ciudad.
+  refresh.volar=i=>{
+    clearTimeout(vuelta)
+    ;[tx,ty]=lugar(i).map(v=>v*.86);zt=2.3;refresh()
+    vuelta=setTimeout(()=>{zt=1;tx=ty=0;refresh()},6500)
+  }
   return refresh
 }
