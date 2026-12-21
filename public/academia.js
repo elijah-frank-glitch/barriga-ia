@@ -1,3 +1,4 @@
+import {piloto} from './piloto.js'
 // Everything here enhances content already present in the public HTML.
 // No purchase, authentication, personal data or network requests. Progress events go to ruta.js.
 const logro = detail => document.dispatchEvent(new CustomEvent('ab:logro', { detail }))
@@ -49,6 +50,7 @@ function setupPreview(preview) {
   function render(step) {
     const focused = document.activeElement
     index = Math.min(stages.length - 1, Math.max(0, step))
+    preview.dataset.step = index
     stages.forEach((el,n) => { el.hidden = n !== index })
     output.forEach((cell,n)=>{cell.textContent = index === 0 ? '—' : values[n]})
     highlighted.forEach(row=>{
@@ -97,6 +99,8 @@ function setupCopy(resource) {
       status.textContent = 'Listo. Se copió al portapapeles.'
       if (leccion()) logro({ id: 'leccion:' + leccion() + ':copiar', xp: 10, texto: 'Te llevaste el material', origen: button })
     } catch {
+      const panel = text.closest('details')
+      if(panel) panel.open=true
       const range = document.createRange()
       range.selectNodeContents(text)
       const selection = window.getSelection()
@@ -129,7 +133,7 @@ function setupPlans(offer, page) {
     button.type = 'button'
     button.dataset.plan = a.dataset.plan
     button.append(...a.childNodes)
-    button.addEventListener('click', () => { plan = button.dataset.plan; update() })
+    button.addEventListener('click', () => { plan = button.dataset.plan; offer.dataset.manual = '1'; update() })
     a.replaceWith(button)
     return button
   })
@@ -142,10 +146,11 @@ function setupPlans(offer, page) {
     status.textContent = subject + ' · Un mes · Pago único'
     contact.href = '/contacto?' + intent
   }
-  select.addEventListener('change', update)
+  select.addEventListener('change', () => { offer.dataset.manual = '1'; update() })
   update()
   status.hidden = false
   contact.hidden = false
+  piloto(offer)
 }
 
 function setupWebinar(lab) {

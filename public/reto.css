@@ -1,12 +1,12 @@
 /* Esta práctica también se sirve como contenido editorial sin JavaScript. */
 .reto {
-  --rt-tinta: #0a0908;
-  --rt-verde: #2f4752;
-  --rt-lima: #c6ac8f;
-  --rt-fondo: #eae0d5;
-  --rt-segundo: #3e5e6d;
-  --rt-linea: #d4cbc1;
-  --rt-blanco: #f9f6f2;
+  --rt-tinta: #090909;
+  --rt-verde: #414141;
+  --rt-lima: #b1b1b1;
+  --rt-fondo: #ffffff;
+  --rt-segundo: #565656;
+  --rt-linea: #cdcdcd;
+  --rt-blanco: #ffffff;
   color: var(--rt-tinta);
   background: var(--rt-fondo);
   font-size: 16px;
@@ -24,7 +24,7 @@
 .reto :is(button, input, select, textarea) { border: 0; background: none; appearance: none; border-radius: 0 }
 .reto button { text-align: left; line-height: 1.25 }
 .reto button:disabled { cursor: default; opacity: .65 }
-.reto :is(a, button, input, select, summary):focus-visible { outline: 3px solid #558094; outline-offset: 4px }
+.reto :is(a, button, input, select, summary):focus-visible { outline: 3px solid #757575; outline-offset: 4px }
 .reto [tabindex="-1"]:focus { outline: 0 }
 .reto a { color: inherit; text-decoration: none; font: inherit }
 .reto svg { display: block; flex: none }
@@ -32,12 +32,12 @@
 .reto .rt-meta { display: flex; align-items: center; gap: 14px; font-size: .72rem; font-weight: 650; line-height: 1.35; letter-spacing: .1em; text-transform: uppercase }
 .reto .rt-cabeza { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: clamp(24px,2.5vw,40px) }
 .reto .rt-cabeza .rt-meta, .reto .rt-faq .rt-meta, .reto .rt-sim-head .rt-meta { margin-bottom: 12px; color: var(--rt-verde) }
-.reto .rt-cabeza .rt-meta span { color: #ab9a87 }
+.reto .rt-cabeza .rt-meta span { color: #9d9d9d }
 .reto .rt-switch { position: relative; width: min(100%, 252px); flex: none }
 .reto .rt-switch label { display: block; margin-bottom: 6px; color: var(--rt-segundo); font-size: .84rem }
 .reto .rt-switch select {
   width: 100%; height: 48px; border-radius: 8px; padding: 0 40px 0 14px;
-  border: 1px solid #ab9a87; background: var(--rt-blanco);
+  border: 1px solid #9d9d9d; background: var(--rt-blanco);
   font-weight: 550; font-size: 1rem;
 }
 .reto .rt-switch svg { position: absolute; right: 14px; bottom: 14px; pointer-events: none }
@@ -51,7 +51,7 @@
 .reto .rt-via h2 { font-size: clamp(1.9rem, 3vw, 3rem); margin-bottom: 14px }
 .reto .rt-via p { max-width: 420px; font-size: 1.06rem; margin-bottom: 28px }
 .reto .rt-lista { display: grid; margin-top: auto }
-.reto .rt-lista a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; border-top: 1px solid #879d9873; font-size: 1.1rem; font-weight: 550 }
+.reto .rt-lista a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; border-top: 1px solid #96969673; font-size: 1.1rem; font-weight: 550 }
 .reto .rt-lista a:hover { color: var(--rt-verde) }
 .reto .rt-via:nth-child(2) a:is(:hover, :focus-visible) { color: var(--rt-lima) }
 .reto .rt-lista svg, .reto .rt-link svg { transition: transform .2s ease }
@@ -70,7 +70,7 @@
 }
 .reto .rt-muestra::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: radial-gradient(#c5eee936 1px, transparent 1.3px) 50% / 17px 17px;
+  background: radial-gradient(#e1e1e136 1px, transparent 1.3px) 50% / 17px 17px;
   mask-image: linear-gradient(transparent 2%, #000000 28% 74%, transparent 98%);
 }
 .reto .rt-band { display: flex; justify-content: space-between; gap: 16px; align-items: center }
@@ -79,9 +79,9 @@
 .reto .rt-hoja {
   position: relative; isolation: isolate; width: 100%; min-width: 0; padding: clamp(22px, 2.15vw, 36px);
   background: var(--rt-fondo); color: var(--rt-tinta); border-radius: 10px;
-  box-shadow: 0 14px 26px #041a1933; transform: rotate(-2deg); animation: rt-entrar .46s cubic-bezier(.16,.78,.23,1);
+  box-shadow: 0 14px 26px #13131333; transform: rotate(-2deg); animation: rt-entrar .46s cubic-bezier(.16,.78,.23,1);
 }
-.reto .rt-hoja::before { content: ""; position: absolute; top: -9px; left: 10%; width: 22%; height: 19px; background-color: #dbf783e0; transform: rotate(-3deg); border-radius: 2px }
+.reto .rt-hoja::before { content: ""; position: absolute; top: -9px; left: 10%; width: 22%; height: 19px; background-color: #e2e2e2e0; transform: rotate(-3deg); border-radius: 2px }
 .reto .rt-step-2 .rt-hoja { transform: rotate(.9deg) }
 .reto .rt-step-3 .rt-hoja { transform: none; box-shadow: 6px 6px 0 var(--rt-lima) }
 .reto .rt-papel-tit, .reto .rt-excel caption { color: var(--rt-verde); font-size: .92rem; font-weight: 650; margin-bottom: 16px }
@@ -89,21 +89,21 @@
 .reto .rt-cita mark { color: inherit; background: linear-gradient(transparent 62%, var(--rt-lima) 62% 92%, transparent 92%) }
 .reto .rt-step-2 .rt-cita { font-size: 1.15rem }
 .reto .rt-contexto { font: normal clamp(1.3rem, 1.85vw, 1.7rem)/1.33 Georgia, serif; letter-spacing: -.025em }
-.reto .rt-pie { font-size: .86rem; color: var(--rt-segundo); padding-top: 14px; margin-top: 16px; border-top: 1px dashed #aa9a88 }
+.reto .rt-pie { font-size: .86rem; color: var(--rt-segundo); padding-top: 14px; margin-top: 16px; border-top: 1px dashed #9d9d9d }
 .reto .rt-hoja table { border-collapse: collapse; table-layout: auto; width: 100%; text-align: left; font-size: .94rem; font-variant-numeric: tabular-nums }
 .reto .rt-hoja caption { text-align: left }
 .reto .rt-hoja :is(td, th) { padding: 8px 4px; font-weight: 450; border-bottom: 1px solid var(--rt-linea) }
 .reto .rt-hoja thead th { font-size: .8rem; font-weight: 600; color: var(--rt-segundo) }
 .reto .rt-tabla { margin-top: 18px }
 .reto .rt-tabla caption { color: var(--rt-verde); font-weight: 600; font-size: .9rem }
-.reto .rt-ejercicio-resuelto { margin-top: 14px; border-top: 1px dashed #aa9a88 }
+.reto .rt-ejercicio-resuelto { margin-top: 14px; border-top: 1px dashed #9d9d9d }
 .reto .rt-ejercicio-resuelto summary { min-height: 44px; padding: 13px 0 5px; font-size: .95rem; color: var(--rt-verde); font-weight: 550 }
 .reto .rt-ejercicio-resuelto summary::marker { color: var(--rt-verde) }
 .reto .rt-ejercicio-resuelto .rt-link { margin-top: 4px }
 .reto .rt-faq .rt-validada { width: 100%; margin-bottom: 24px; border-collapse: collapse; font-size: .92rem; text-align: left }
 .reto .rt-faq .rt-validada :is(td,th) { padding: 8px 5px; border-bottom: 1px solid var(--rt-linea) }
 .reto .rt-hoja .rt-validada :is(td,th) { font-size: clamp(.75rem, 1.08vw, .92rem); overflow-wrap: anywhere }
-.reto .rt-step-2 .rt-excel :is(td, th):is(:nth-child(2),:nth-child(3)) { background: #dcf48261 }
+.reto .rt-step-2 .rt-excel :is(td, th):is(:nth-child(2),:nth-child(3)) { background: #e0e0e061 }
 .reto .rt-score { display: flex; gap: 24px; align-items: center; font-weight: 550; font-size: .95rem; white-space: nowrap }
 .reto progress { display: block; width: 100%; min-width: 0; height: 6px; border: 0; appearance: none; border-radius: 9px; overflow: hidden; background: #ffffff38; --rt-progress: var(--rt-lima) }
 .reto progress::-webkit-progress-bar { background: transparent }
@@ -111,7 +111,7 @@
 .reto progress::-moz-progress-bar { background: var(--rt-progress); border-radius: 9px }
 .reto .rt-grafico p { display: flex; justify-content: space-between; align-items: baseline; gap: 6px }
 .reto .rt-grafico strong { font: 1.5rem/1.1 Georgia, serif; white-space: nowrap }
-.reto .rt-grafico progress { height: 12px; margin: 8px 0 18px; background: #dad2c8; --rt-progress: #50788b }
+.reto .rt-grafico progress { height: 12px; margin: 8px 0 18px; background: #d3d3d3; --rt-progress: #6e6e6e }
 .reto .rt-grafico progress:last-child { --rt-progress: var(--rt-verde) }
 .reto .rt-ejemplo { white-space: pre-line; font-size: 1rem; overflow-wrap: anywhere }
 .reto .rt-responsable { font-size: .96rem; font-weight: 550 }
@@ -127,13 +127,13 @@
 .reto .rt-opciones { display: grid; gap: 10px; margin-top: 22px }
 .reto .rt-opciones button {
   display: flex; align-items: center; gap: 14px; width: 100%; min-height: 58px; padding: 12px 16px;
-  border: 1px solid #c5b9ab; border-radius: 10px; font-size: 1rem; line-height: 1.35;
+  border: 1px solid #bbbbbb; border-radius: 10px; font-size: 1rem; line-height: 1.35;
   transition: background .2s, border .2s;
 }
-.reto .rt-opciones button span { display: grid; flex: none; place-items: center; width: 28px; height: 28px; font-size: .82rem; border-radius: 50%; background: #ebe5de; font-weight: 600 }
-.reto .rt-opciones button.rt-corrige { border-color: #ba8960; color: #723b12; background: #fff7ec }
-.reto .rt-opciones button.rt-corrige span { background: #f3e4d1 }
-.reto .rt-pista:not(:empty) { color: #7e461a; margin-top: 16px; font-size: .95rem; animation: rt-entrar .26s ease }
+.reto .rt-opciones button span { display: grid; flex: none; place-items: center; width: 28px; height: 28px; font-size: .82rem; border-radius: 50%; background: #e6e6e6; font-weight: 600 }
+.reto .rt-opciones button.rt-corrige { border-color: #939393; color: #474747; background: #f8f8f8 }
+.reto .rt-opciones button.rt-corrige span { background: #e6e6e6 }
+.reto .rt-pista:not(:empty) { color: #525252; margin-top: 16px; font-size: .95rem; animation: rt-entrar .26s ease }
 .reto .rt-fin p + p:not(:empty) { margin-top: 12px }
 .reto .rt-fin .rt-seguir { margin-top: 18px; color: var(--rt-segundo); font-size: .95rem }
 .reto .rt-seguir a { color: var(--rt-verde); text-decoration: underline; text-underline-offset: .2em }
@@ -143,7 +143,7 @@
 }
 .reto .rt-action { background: var(--rt-verde); color: white }
 .reto .rt-light { background: var(--rt-lima); color: var(--rt-tinta); align-self: start }
-.reto .rt-download { border: 1px solid #aa9a88 }
+.reto .rt-download { border: 1px solid #9d9d9d }
 .reto .rt-guardar, .reto .rt-next, .reto .rt-atajos { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 26px }
 .reto .rt-next { justify-content: space-between; border-top: 1px solid var(--rt-linea); padding-top: 16px }
 .reto .rt-atajos { justify-content: space-between; gap: 8px 24px; margin: 14px 0 0 }
@@ -151,7 +151,7 @@
   display: inline-flex; gap: 7px; align-items: center; color: var(--rt-verde);
   font-size: .96rem; font-weight: 550; line-height: 1.4; min-height: 44px;
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .24em;
-  text-decoration-color: #b7a28a;
+  text-decoration-color: #a6a6a6;
 }
 .reto .rt-link svg { width: 18px; height: 18px }
 .reto .rt-link:hover { text-decoration-color: currentColor }
@@ -170,14 +170,14 @@
 .reto .rt-fields > div { min-width: 0; display: grid; grid-template-rows: 1fr auto; gap: 6px }
 .reto .rt-fields label { display: flex; align-items: end; font-size: .96rem; font-weight: 550 }
 .reto .rt-input { position: relative }
-.reto .rt-fields input { background: var(--rt-fondo); border: 1px solid #b2a291; border-radius: 8px; width: 100%; padding: 10px 46px 10px 12px; font-size: 1.09rem; font-variant-numeric: tabular-nums }
+.reto .rt-fields input { background: var(--rt-fondo); border: 1px solid #a5a5a5; border-radius: 8px; width: 100%; padding: 10px 46px 10px 12px; font-size: 1.09rem; font-variant-numeric: tabular-nums }
 .reto .rt-input span { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--rt-segundo); font-size: .86rem; pointer-events: none }
-.reto input[aria-invalid="true"] { border-color: #ad4227 }
-.reto .rt-fields small { color: #8a391d }
+.reto input[aria-invalid="true"] { border-color: #5f5f5f }
+.reto .rt-fields small { color: #4e4e4e }
 .reto .rt-balance { background-color: var(--rt-tinta); color: var(--rt-fondo); display: flex; flex-direction: column; justify-content: center; overflow-wrap: anywhere }
 .reto .rt-balance h3 { margin: 18px 0; font: clamp(2.2rem, 4.4vw, 4.6rem)/1 Georgia, serif; color: var(--rt-lima); letter-spacing: -.05em }
 .reto .rt-neto { font-size: 1.23rem; font-weight: 550 }
-.reto .rt-formula { margin: 6px 0 20px; font-size: .96rem; color: #dbd2c8 }
+.reto .rt-formula { margin: 6px 0 20px; font-size: .96rem; color: #d4d4d4 }
 .reto .rt-balance progress { margin: 22px 0 16px }
 .reto .rt-sim-ctas { display: flex; gap: 12px 20px; align-items: center; flex-wrap: wrap; margin-top: 28px }
 .reto .rt-sim-ctas a.rt-link { color: var(--rt-fondo) }
@@ -194,15 +194,15 @@
 .reto .rt-faq details[open] summary::after { content: "−" }
 .reto .rt-faq details > div { padding: 0 0 22px; overflow-wrap: anywhere }
 .reto .rt-faq details :is(p,h3) { margin: 0 0 18px }
-.reto .rt-faq .rt-ejemplo { background: #e9e2da; border-radius: 10px; padding: 20px; color: var(--rt-tinta); font-size: .96rem }
+.reto .rt-faq .rt-ejemplo { background: #e3e3e3; border-radius: 10px; padding: 20px; color: var(--rt-tinta); font-size: .96rem }
 
 @keyframes rt-entrar { from { opacity: .65; transform: translateY(9px) rotate(.6deg) } }
 @keyframes rt-medir { from { transform: scaleX(.45) } }
 @media (hover:hover) {
-  .reto .rt-opciones button:not(.rt-corrige):hover { background: #efe6dc; border-color: var(--rt-verde) }
+  .reto .rt-opciones button:not(.rt-corrige):hover { background: #e8e8e8; border-color: var(--rt-verde) }
   .reto .rt-opciones button:not(.rt-corrige):hover span { background: var(--rt-lima) }
   .reto .rt-action:hover { background: var(--rt-tinta) }
-  .reto .rt-light:hover, .reto .rt-download:hover { background: #dfcdb8 }
+  .reto .rt-light:hover, .reto .rt-download:hover { background: #d0d0d0 }
 }
 @media (max-width: 950px) {
   .reto .rt-sim-grid { grid-template-columns: 1fr 1fr; gap: 16px }

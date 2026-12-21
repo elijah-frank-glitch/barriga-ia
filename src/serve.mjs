@@ -1,10 +1,10 @@
 import { createServer } from 'node:http'
 import { createReadStream, statSync, readFileSync } from 'node:fs'
 import { extname, resolve, sep } from 'node:path'
-const types = { '.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.woff2':'font/woff2','.webp':'image/webp','.jpg':'image/jpeg','.vtt':'text/vtt; charset=utf-8','.mp4':'video/mp4','.svg':'image/svg+xml','.xml':'application/xml; charset=utf-8','.txt':'text/plain; charset=utf-8','.json':'application/json' }
+const types = { '.pdf':'application/pdf','.png':'image/png', '.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.woff2':'font/woff2','.webp':'image/webp','.jpg':'image/jpeg','.vtt':'text/vtt; charset=utf-8','.mp4':'video/mp4','.svg':'image/svg+xml','.xml':'application/xml; charset=utf-8','.txt':'text/plain; charset=utf-8','.json':'application/json' }
 const dir = resolve('dist')
 const headers = Object.fromEntries(JSON.parse(readFileSync('vercel.json')).headers[0].headers.map(({key,value})=>[key,value]))
-const server = createServer((req,res)=>{
+export const server = createServer((req,res)=>{
   if(!['GET','HEAD'].includes(req.method)) return res.writeHead(405).end()
   let path
   try { path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname) } catch {return res.writeHead(400).end()}

@@ -189,8 +189,7 @@ function offer(id) {
     <div>
       <p class="ac-eye">Acceso · Propuesta piloto</p>
       <h2 id="ac-offer-title">Un mes para <em>practicar</em></h2>
-      <p>Elige un curso o el catálogo completo. Ambas opciones prevén un pago único y un mes de acceso sin renovación automática.</p>
-      <p class="ac-small">Los precios están por confirmar. Esta vista de prueba no procesa pagos ni activa una cuenta.</p>
+      <p class="ac-small">Simula una compra con tus puntos. Precios ficticios, sin cobros.</p>
     </div>
     <div class="ac-plans">
       <div class="ac-plan-list">
@@ -202,7 +201,7 @@ function offer(id) {
         <select id="ac-select">${courses}</select>
       </div>
       <p aria-live="polite" data-selection hidden></p>
-      <a class="ac-link ac-primary" href="/contacto?motivo=curso" data-contact hidden>Consultar esta opción ${arrow}</a>
+      <a class="ac-link ac-primary" href="/contacto?motivo=curso" data-contact hidden>Consultar el precio real ${arrow}</a>
     </div>
   </section>`
 }
@@ -223,8 +222,8 @@ function catalog() {
       <div class="ac-intro">
         <div>
           <p class="ac-eye">Minicursos de IA aplicada</p>
-          <h1>Una tarea resuelta <em>en 15 minutos.</em></h1>
-          <p class="ac-lead">Elige un problema de tu día a día. Prueba una lección de muestra y llévate una herramienta para repetir el ejercicio.</p>
+          <h1>Prueba una lección</h1>
+          <p class="ac-lead">Tres prácticas de 15 minutos. Elige una tarea.</p>
         </div>
         ${sampleVideo()}
       </div>
@@ -234,15 +233,15 @@ function catalog() {
         <div>
           <p class="ac-eye">Tu ruta AI Champion</p>
           <h2 id="ru-cursos-t">Practica gratis, <em>desbloquea material.</em></h2>
-          <p data-cursos-txt>Cada reto o lección suma experiencia y desbloquea material de la clase. Al llegar a AI Champion obtienes tu pase al catálogo.</p>
+          <p data-cursos-txt>Cada nivel desbloquea una guía PDF y una insignia PNG.</p>
           <ul class="ru-temas" data-temas aria-label="Temas practicados"><li>Reuniones</li><li>Excel</li><li>Apps Script</li></ul>
         </div>
         <ul class="ru-premios" data-premios aria-label="Recompensas de la ruta">
-          <li><div><b>Kit de 5 instrucciones</b><small>Priorizar · 30 XP</small></div></li>
-          <li><div><b>Ficha de piloto</b><small>Diseñar · 70 XP</small></div></li>
-          <li><div><b>Fórmulas y Apps Script</b><small>Construir · 120 XP</small></div></li>
-          <li><div><b>Checklist AI Champion</b><small>Medir · 180 XP</small></div></li>
-          <li><div><b>Pase AI Champion</b><small>AI Champion · 250 XP</small></div></li>
+          <li><div><b>Elegir qué automatizar</b><small>Priorizar · 30 XP</small></div></li>
+          <li><div><b>Diseñar un piloto</b><small>Diseñar · 70 XP</small></div></li>
+          <li><div><b>Conectar datos y reglas</b><small>Construir · 120 XP</small></div></li>
+          <li><div><b>Medir el ahorro</b><small>Medir · 180 XP</small></div></li>
+          <li><div><b>Transferir el flujo</b><small>AI Champion · 250 XP</small></div></li>
         </ul>
       </section>
       <div class="ac-navline"><p>¿Buscas otra forma de aprender?</p>${link('/webinar','Ver webinar gratuito')}${link('/guias/automatizar-procesos','Guía de automatización')}</div>
@@ -258,7 +257,7 @@ function dataTable(rows,focus,label) {
 }
 
 function preview(l) {
-  return `<section aria-label="Lección breve paso a paso" class="ac-preview" data-lesson="${l.id}">
+  return `<section aria-label="Lección breve paso a paso" class="ac-preview" id="leccion" data-lesson="${l.id}">
     <div class="ac-pane-head"><span>Lección de muestra</span><span>Datos ficticios</span></div>
     <div class="ac-sample" role="group" aria-label="Resultado del ejercicio de ${l.subject}">${dataTable(l.rows,l.focus,l.subject)}</div>
     <div class="ac-chapters" aria-live="polite" aria-atomic="true">
@@ -281,8 +280,10 @@ function resource(title,body,action,label,source,isCode=false) {
   const src = source ? `<a class="ac-source" href="${source[0]}">${source[1]}</a>`:''
   return `<div class="ac-resource">
     <h3>${title}</h3>
-    <${tag} data-text>${escape(body)}</${tag}>
-    <p class="ac-small">${action}</p>
+    <details><summary>${isCode ? 'Ver el ejemplo' : 'Ver la instrucción'}</summary>
+      <${tag} data-text>${escape(body)}</${tag}>
+      <p class="ac-small">${action}</p>
+    </details>
     <div class="ac-resource-actions"><button type="button" data-copy hidden>${copy} ${label}</button>${src}</div>
     <div class="ac-status" role="status"></div>
   </div>`
@@ -298,7 +299,7 @@ function lesson(l) {
         <div>
           <p class="ac-eye">${l.subject} · ${l.skill} · 15 min</p>
           <h1>${l.heading}</h1>
-          <p class="ac-lead">${l.intro}</p>
+          <p class="ac-lead">${l.summary}</p>
           <p class="ac-byline">Lección de muestra · Andrés Barriga</p>
           <div class="ac-actions">${link('#practica','Probar ejercicio','ac-primary')}<a class="ac-text" href="#opciones">Opciones de acceso</a></div>
         </div>

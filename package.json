@@ -7,7 +7,7 @@
     "build": "node src/build.mjs",
     "start": "node src/serve.mjs",
     "test": "npm run build && node --test tests/*.test.mjs",
-    "test:browser": "node tests/browser.cjs && node tests/portada.cjs"
+    "test:browser": "node tests/browser.cjs && node tests/portada.cjs && node tests/experiencia.cjs"
   },
   "engines": { "node": ">=22" }
 }

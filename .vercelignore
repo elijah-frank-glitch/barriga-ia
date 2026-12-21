@@ -2,6 +2,7 @@
 node_modules
 docs
 tests
+tools
 dist
 .env*
 *.log

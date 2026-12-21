@@ -11,6 +11,16 @@ La referencia del 21 de diciembre fue la versión B publicada en barriga-ia.verc
 - La animación se detiene al salir de pantalla y admite movimiento reducido. Sin JavaScript quedan visibles los enlaces del mapa, las preguntas resueltas y las fichas.
 - Para verificar, ejecutar `npm test` y, con Chrome y Playwright disponibles, `npm run test:browser`. Usar `AXE=1` con axe-core en local para comprobar accesibilidad. Con `BASE_URL` se pueden verificar las páginas servidas. Solo la versión principal debe indexarse.
 
+## Etapa en blanco y negro
+
+- `public/mono.css` carga después de los demás estilos y fija la paleta. Usar solo grises neutros. `public/practica.css` contiene los diálogos, los premios y la compra simulada.
+- `public/guayas.js` dibuja la maqueta giratoria de Guayaquil sobre `media/guayas.webp` (OpenStreetMap, conservar la atribución). Los cuatro puntos indican zonas aproximadas y las alturas de `relieve.js` son ilustrativas. El botón Mundo muestra el globo de `atlas.js`.
+- `public/experiencia.js` controla los carruseles de prensa y testimonios, los cuatro usos y el álbum de Andrés.
+- `public/laboratorio.js` contiene las cinco prácticas. Suman 30, 40, 50, 60 y 70 XP una sola vez. Hay siete flujos de empresa, cuatro ejercicios de filtro y uno distinto por testimonio. Los datos son ficticios y así se indican.
+- `public/ruta.js` define niveles, premios y descuentos. Las guías PDF y las insignias de 1200 × 1200 px están en `public/guias-pdf`. Para regenerarlas, ejecutar `tools/guias.py` (requiere reportlab y pypdfium2). Son insignias de práctica, no certificaciones.
+- `public/piloto.js` simula la compra y abre el curso de prueba. Los precios son ficticios, no se piden datos y no hay cobros. Al ampliar el catálogo, mantener estos avisos hasta contar con precios reales.
+- `tests/experiencia.cjs` recorre las prácticas, las descargas, la compra y las variantes. Con `ANCHO=375` y `ANCHO=1366` se puede repartir en dos procesos. Con `CAPTURES=carpeta/` guarda capturas.
+
 ## Trazabilidad adicional
 
 Las carpetas numeradas corresponden al material compartido para la hackathon. Los documentos originales, registros individuales y precios se excluyen del sitio.

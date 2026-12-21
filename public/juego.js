@@ -1,3 +1,4 @@
+import {resumen,descuento} from './ruta.js'
 // Juego «¿Quién hace esta tarea?». El HTML trae las ocho tareas con su respuesta;
 // este módulo las convierte en un mazo que se arrastra o se elige con botones y teclado.
 const seccion = document.querySelector('[data-juego]')
@@ -125,6 +126,7 @@ if (mesa) {
       <p>${razon}</p>
       <div class="jg-acciones"><a class="pill ink" data-sugerencia href="/cursos/${slug}">${titulo}</a><button type="button" class="pill outline" data-otra>Jugar otra vez</button></div>
       <a class="text-link" href="#catalogo">Comparar los tres minicursos ↓</a>
+      <a class="text-link" data-simular href="/cursos?tema=${slug}#opciones"></a>
     </div>`
     pista.textContent = mejor >= 3 ? `Tu mejor racha: ${mejor} seguidas.` : ''
     mesa.querySelector('[data-paso]').textContent = 'Resultado'
@@ -132,6 +134,7 @@ if (mesa) {
     mazo.querySelector('.jg-final').tabIndex=-1
     mazo.querySelector('.jg-final').focus({preventScroll:true})
     document.dispatchEvent(new CustomEvent('ab:logro', { detail: { id: 'juego:quien', xp: 30, texto: 'Separaste IA, fórmulas y personas', origen: mazo.querySelector('.jg-nota') } }))
+    mazo.querySelector('[data-simular]').textContent='Simular compra con '+descuento(resumen().xp)+' % menos ↗'
   }
   function reiniciar() {
     repasar.clear()

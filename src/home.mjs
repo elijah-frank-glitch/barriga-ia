@@ -36,12 +36,12 @@ const cursosVitrina=academia.filter(c=>c.type==='Course').map(c=>{
 })
 const vitrina=`<section class="vitrina" id="catalogo" aria-labelledby="vitrina-t">
  <div class="ab-wrap">
- <div class="vitrina-head"><h2 id="vitrina-t" data-split>Minicursos de IA</h2>
- <p>Elige una tarea y prueba una lección de 15 minutos gratis. Tu avance queda en este navegador.</p></div>
+ <p class="folio" data-ganado></p><div class="vitrina-head"><h2 id="vitrina-t" data-split>Minicursos de IA</h2>
+ <p>Prueba una clase. Tu avance se guarda en este navegador.</p></div>
  <ul class="vitrina-lista">${cursosVitrina.map(([id,tema,titulo,img],i)=>`<li><a href="/cursos/${id}" data-hover-img="/media/${img}-sm.webp" data-cursor="Ver curso">
  <span class="v-n">${i+1}</span><span class="v-tema">${tema}</span><span class="v-titulo">${titulo}</span>
  <span class="v-avance" data-avance="${id}"><span class="v-barra"><i></i></span><small>Gratis: prueba la primera lección</small></span>${ico('arrow',26)}</a></li>`).join('')}</ul>
- <div class="vitrina-pie"><a class="pill ink" href="/cursos" data-magnet=".25" data-vitrina-cta><span>Ver el catálogo</span> ${ico('arrow',19)}</a><p data-vitrina-nota>Propuesta piloto de acceso por un mes.</p></div>
+ <div class="vitrina-pie"><a class="pill ink" href="/cursos" data-magnet=".25" data-vitrina-cta><span>Ver el catálogo</span> ${ico('arrow',19)}</a><a class="text-link" href="/cursos#opciones">Simular compra ↗</a><p data-vitrina-nota>Prueba gratuita · 15 minutos por clase</p></div>
  </div>
 </section>`
 const intro=`<div class="intro" aria-hidden="true"><canvas></canvas><p class="intro-nombre">Andrés Barriga</p><p class="intro-cuenta"><span>0</span></p></div>`
@@ -53,7 +53,7 @@ export const home={
 }
 export const services={
  path:'/servicios', title:'Servicios de IA en Ecuador | Andrés Barriga', description:'Compara mentorías individuales, capacitación para equipos, asesoría estratégica y aceleración de la adopción de IA con Andrés Barriga.',
- body:`<section class="ab-wrap ab-directory ab-index"><div>${eyebrow('Servicios · Ecuador')}<h1>¿Qué necesitas <em>resolver?</em></h1><p>Andrés Barriga ofrece educación en inteligencia artificial, mentoría y consultoría para que las personas aprendan a crear soluciones y los equipos puedan mantenerlas.</p>${link('/reto','Empezar con un reto','pill ink')}</div>${servicesList}</section>
+ body:`<section class="ab-wrap ab-directory ab-index"><div>${eyebrow('Servicios · Ecuador')}<h1>¿Qué necesitas <em>resolver?</em></h1><p>Aprende a automatizar una tarea o diseña un piloto con tu equipo.</p>${link('/casos/empresas','Explorar casos','pill ink')}</div>${servicesList}</section>
  <section class="ab-practice"><div class="ab-wrap split-cta">${photo('biomar','Sesión de consultoría de Andrés en BioMar')}<div>${eyebrow('AI Champions')}<h2>Una mejora que tu equipo pueda <em>repetir.</em></h2><p>Quien conoce el proceso aprende a automatizar una parte, comprobar su resultado y enseñárselo a otra persona.</p>${link('/ai-champions','Conocer el método','pill lime')}</div></div></section>
  ${related(['/guias/automatizar-procesos','/guias/calcular-retorno','/contacto'])}`
 }

@@ -73,7 +73,7 @@ function render(p){
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(p.description)}">
 <link rel="canonical" href="${abs(p.path)}"><meta name="robots" content="${indexar&&indexable(p)?'index,follow,max-image-preview:large':'noindex,follow'}">
-<meta name="theme-color" content="#eae0d5"><script src="/pre.js"></script><link rel="icon" href="/marca.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff"><script src="/pre.js"></script><link rel="icon" href="/marca.svg" type="image/svg+xml">
 <meta property="og:site_name" content="Andrés Barriga · IA aplicada"><meta property="og:locale" content="es_EC">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:url" content="${abs(p.path)}">
 <meta property="og:description" content="${esc(p.description)}"><meta property="og:image" content="${abs(img)}"><meta name="twitter:card" content="summary_large_image">
@@ -82,7 +82,7 @@ ${isHome?'<link rel="modulepreload" href="/continentes.js">':''}
 <link rel="stylesheet" href="/base.css">
 <noscript><style>.intro,.negativos{display:none!important}.historia{display:block!important}.historia li img{display:block!important;max-height:360px;object-fit:cover;margin-top:16px}.ab-top .ab-bar nav{color:var(--ink)}.ab-bar .mobile-menu,.ab-quiz,.ab-form,#clear-data{display:none}.ab-bar{height:auto;flex-wrap:wrap;padding-block:16px}.ab-bar nav{display:flex;order:4;width:100%;flex-wrap:wrap;gap:4px 16px;background:none;box-shadow:none;position:static;padding:0}.ab-bar nav a{font-size:15px;border:0;padding:5px 0}.contact-grid{display:block}</style></noscript>
 <script type="application/ld+json">${schema(p,title,img)}</script>
-<script type="module" src="/base.js"></script>${extras}${isHome||p===empresas?'<link rel="stylesheet" href="/evidencia.css">':''}<link rel="alternate" type="text/plain" href="/llms.txt" title="Resumen para asistentes de IA">
+<script type="module" src="/base.js"></script>${extras}${isHome||p===empresas?'<link rel="stylesheet" href="/evidencia.css">':''}<link rel="stylesheet" href="/mono.css"><link rel="stylesheet" href="/practica.css"><script type="module" src="/laboratorio.js"></script><script type="module" src="/experiencia.js"></script><link rel="alternate" type="text/plain" href="/llms.txt" title="Resumen para asistentes de IA">
 </head><body>${header(p.path)}<main id="principal">${isHome||module||p===missing?'':crumbs(p.path)}${p.body}</main>${footer}</body></html>`
 }
 const out=resolve('dist')

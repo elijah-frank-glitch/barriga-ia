@@ -15,106 +15,14 @@ export const niveles = [
   { n: 6, nombre: 'AI Champion', xp: 250, frase: 'Completaste la ruta práctica.' }
 ]
 
-const kit = `KIT DE 5 INSTRUCCIONES PARA TU ASISTENTE DE IA
-Ruta AI Champion · Andrés Barriga · IA aplicada en Ecuador
-
-Regla de oro: usa datos ficticios o anonimizados y revisa siempre la respuesta.
-
-1. De notas de reunión a tareas
-Convierte estas notas en una tabla con una fila por tarea y las columnas Tarea, Responsable y Fecha. Si falta un dato, escribe «Por confirmar». No infieras responsables ni plazos. Al final, enumera las preguntas pendientes.
-[Notas]
-
-2. Duplicados sin borrar nada
-Revisa esta tabla. Marca como «REVISAR» las filas que compartan proveedor y número de factura. No elimines filas. Explica en una línea por qué marcaste cada una.
-[Tabla]
-
-3. Informe semanal en cinco líneas
-Resume este informe en cinco líneas: tres hallazgos con su cifra, un riesgo y una pregunta para la próxima reunión. Si una cifra no aparece en el texto, no la calcules.
-[Informe]
-
-4. Clasificar solicitudes
-Clasifica cada solicitud en una de estas categorías: [lista]. Si dudas entre dos, escribe «Revisar» y la razón. Devuelve una tabla con Solicitud, Categoría y Razón.
-[Solicitudes]
-
-5. De procedimiento a checklist
-Convierte este procedimiento en una lista de verificación numerada. Cada paso debe empezar con un verbo y poder comprobarse con «sí» o «no». Señala los pasos que requieren aprobación de una persona.
-[Procedimiento]
-`
-
-const ficha = `FICHA DE PILOTO EN UNA PÁGINA
-Ruta AI Champion · Andrés Barriga
-
-Tarea que se repite: ______________________
-Área y responsable: ______________________
-Frecuencia: ____ veces al mes
-Tiempo actual por vez: ____ min (mide 5 repeticiones, no estimes)
-Meta: ____ min por vez
-Indicador verificable: ______________________
-Cómo se reconoce un resultado correcto: ______________________
-Excepción que siempre revisa una persona: ______________________
-Duración del piloto: 4 semanas
-Decisión al cierre: escalar / ajustar / detener
-
-EJEMPLO ILUSTRATIVO
-Operaciones prepara 30 informes al mes. Pasar de 60 a 20 minutos por informe libera 20 horas mensuales.
-A USD 20/h y 75 % de tiempo aprovechable, se estiman USD 300/mes de capacidad.
-Una inversión de USD 900 se recuperaría en tres meses si no hay otros gastos.
-Es un escenario ilustrativo: valídalo con tus propias mediciones.
-`
-
-const formulas = `FÓRMULAS Y FUNCIONES PARA TU HOJA DE CÁLCULO
-Ruta AI Champion · Andrés Barriga
-
-1. Excel en español · marcar facturas repetidas sin borrar
-Proveedor en A, factura en B. Pega en D2 y copia hacia abajo:
-=SI(O(A2="";B2="");"FALTA DATO";SI(CONTAR.SI.CONJUNTO($A$2:$A$500;A2;$B$2:$B$500;B2)>1;"REVISAR";""))
-
-2. Excel en español · códigos repetidos en una columna
-=SI(A2="";"";SI(CONTAR.SI($A$2:$A$500;A2)>1;"Revisar";"Único"))
-
-3. Google Sheets · función personalizada de avance (Extensiones → Apps Script)
-/** @customfunction */
-function AVANCE(estados) {
-  const celdas = Array.isArray(estados) ? estados.flat() : [estados];
-  const tareas = celdas.map(x => String(x).trim().toLowerCase()).filter(Boolean);
-  const listas = tareas.filter(x => x === "lista");
-  return listas.length + " de " + tareas.length;
-}
-Uso: =AVANCE(B2:B20)
-
-Si tu Excel usa comas como separador de argumentos, cambia los puntos y coma por comas.
-`
-
-const checklist = `CHECKLIST DEL AI CHAMPION
-Ruta AI Champion · Andrés Barriga
-
-Antes
-[ ] Elegí una tarea frecuente, fácil de comprobar y con margen para corregir errores.
-[ ] Medí el tiempo actual en al menos 5 repeticiones.
-[ ] Anoté cuántos errores aparecen hoy.
-
-Durante
-[ ] Probé la solución con datos ficticios antes de usar datos reales.
-[ ] Documenté una excepción que siempre revisa una persona.
-[ ] Registré tiempo y errores de cada repetición.
-
-Después
-[ ] Un compañero repitió la tarea solo con mis instrucciones.
-[ ] Separé lo medido (horas observadas) de lo proyectado (expansión).
-[ ] No sumé escenarios que se superponen.
-[ ] Decidí: escalar, ajustar o detener.
-
-Referencia: en Quick Wins de Eureka (UEES, 2026) el equipo estimó 1.525 horas anuales
-a partir de mediciones. Las 3.905 horas potenciales describen expansión y no se suman.
-`
-
 export const recompensas = {
-  2: { id: 'kit', titulo: 'Kit de 5 instrucciones', texto: 'Cinco instrucciones probadas para reuniones, Excel, informes, solicitudes y procedimientos.', archivo: 'kit-instrucciones-ia.txt', contenido: kit },
-  3: { id: 'ficha', titulo: 'Ficha de piloto', texto: 'Una página para proponer un piloto con un indicador que se pueda verificar.', archivo: 'ficha-piloto.txt', contenido: ficha },
-  4: { id: 'formulas', titulo: 'Fórmulas y Apps Script', texto: 'Las fórmulas de Excel y la función de Google Sheets de los minicursos, en un solo archivo.', archivo: 'formulas-ia.txt', contenido: formulas },
-  5: { id: 'checklist', titulo: 'Checklist AI Champion', texto: 'La lista para medir un piloto como en Quick Wins de Eureka.', archivo: 'checklist-ai-champion.txt', contenido: checklist },
-  6: { id: 'pase', titulo: 'Pase AI Champion', texto: 'Tu insignia de práctica y una selección de minicursos para continuar.' }
+  2:{titulo:'Elegir qué automatizar',texto:'Distingue una regla, una tarea de interpretación y una decisión humana.'},
+  3:{titulo:'Diseñar un piloto',texto:'Dibuja las entradas, las excepciones y el punto de revisión.'},
+  4:{titulo:'Conectar datos y reglas',texto:'Normaliza datos y detecta repeticiones en Excel.'},
+  5:{titulo:'Medir el ahorro',texto:'Compara tiempo y calidad sin sumar proyecciones.'},
+  6:{titulo:'Transferir el flujo',texto:'Documenta cómo probar, detener y traspasar la solución.'}
 }
+export function descuento(xp){return Math.max(0,(nivelDe(xp).n-1)*5)}
 
 // Acciones sugeridas en el pasaporte, en orden de recomendación.
 const sugerencias = [
@@ -178,7 +86,7 @@ export function resumen() {
 }
 export function reiniciar() {
   estado = { xp: 0, hechos: {}, vistos: [], temas: [], ruta: '' }
-  try { localStorage.removeItem(CLAVE) } catch { /* Opcional. */ }
+  try { localStorage.removeItem(CLAVE);sessionStorage.removeItem('ab:piloto') } catch { /* Opcional. */ }
   guardar()
 }
 
@@ -194,26 +102,11 @@ const ic = {
   cerrar: 'M5 5l14 14M5 19 19 5',
   bien: 'm4 12 5 5 11-11'
 }
-function descargar(nombre, texto, tipo = 'text/plain;charset=utf-8') {
-  const url = URL.createObjectURL(new Blob([texto], { type: tipo }))
-  const a = document.createElement('a')
-  a.href = url
-  a.download = nombre
-  document.body.append(a)
-  a.click()
-  a.remove()
-  setTimeout(() => URL.revokeObjectURL(url), 3000)
-}
-async function copiar(texto, aviso) {
-  try { await navigator.clipboard.writeText(texto); aviso.textContent = 'Copiado al portapapeles.' }
-  catch { aviso.textContent = 'Tu navegador bloqueó el portapapeles. Usa la descarga.' }
-}
-
 // ---------- HUD en la barra superior ----------
 const R = 17, C = 2 * Math.PI * R
 function hud() {
   const zona = document.querySelector('.ab-actions')
-  if (!zona || document.querySelector('.atlas')) return null
+  if (!zona) return null
   zona.querySelector('.ab-progress')?.remove()
   const b = h('button', 'ru-hud')
   b.type = 'button'
@@ -227,6 +120,7 @@ const boton = hud()
 function pintarHud(animar = false) {
   if (!boton) return
   const r = resumen()
+  boton.hidden = !!document.querySelector('.atlas') && !r.xp
   boton.querySelector('[data-hud-n]').textContent = r.actual.n
   boton.querySelector('[data-hud-nombre]').textContent = r.xp ? r.actual.nombre : 'Tu ruta'
   boton.querySelector('[data-hud-xp]').textContent = r.xp ? r.xp + ' XP' : 'Empieza'
@@ -294,7 +188,7 @@ function confeti() {
   const dpr = Math.min(2, devicePixelRatio || 1)
   cv.width = innerWidth * dpr; cv.height = innerHeight * dpr
   ctx.scale(dpr, dpr)
-  const colores = ['#c6ac8f', '#2f4752', '#eae0d5', '#c98945', '#22333b']
+  const colores = ['#e8e8e8', '#181818', '#999', '#555', '#fff']
   const piezas = Array.from({ length: 170 }, () => ({
     x: innerWidth / 2 + (Math.random() - .5) * 120, y: innerHeight * .42,
     vx: (Math.random() - .5) * 15, vy: -Math.random() * 15 - 4,
@@ -314,57 +208,47 @@ function confeti() {
   })(t0)
 }
 
-// ---------- Insignia ----------
-function insignia() {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="Insignia Ruta AI Champion">
-  <rect width="320" height="320" rx="40" fill="#22333b"/>
-  <g fill="#c6ac8f">${Array.from({ length: 24 }, (_, i) => `<path d="M157 44h6l-1 24h-4z" transform="rotate(${15 * i} 160 160)"/>`).join('')}</g>
-  <circle cx="160" cy="160" r="86" fill="#eae0d5"/>
-  <circle cx="160" cy="160" r="78" fill="none" stroke="#2f4752" stroke-width="2" stroke-dasharray="4 6"/>
-  <text x="160" y="140" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#2f4752">Ruta</text>
-  <text x="160" y="172" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="27" fill="#0a0908" letter-spacing="-1">AI Champion</text>
-  <text x="160" y="196" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#5e503f" letter-spacing="2">PRÁCTICA COMPLETADA</text>
-  <text x="160" y="300" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#eae0d5" letter-spacing="1">Andrés Barriga · IA aplicada en Ecuador</text>
-</svg>`
-}
-
 // ---------- Recompensa con tarjeta que gira ----------
 const premio = h('dialog', 'ru-premio')
 premio.setAttribute('aria-labelledby', 'ru-premio-t')
 document.body.append(premio)
 premio.addEventListener('click', e => { if (e.target === premio) premio.close() })
 
-function mostrarPremio(n, celebrar = false) {
-  const r = recompensas[n]
-  if (!r) return
-  const final = r.id === 'pase'
-  const url = location.origin + '/'
-  premio.innerHTML = `<button type="button" class="ru-x" aria-label="Cerrar">${svg(ic.cerrar)}</button>
-  <div class="ru-carta${quieto ? ' is-vuelta' : ''}">
-    <div class="ru-cara ru-frente" aria-hidden="true"><span class="ru-candado">${svg(ic.regalo, 40)}</span><small>Nivel ${n} · ${niveles[n - 1].nombre}</small><strong>Recompensa desbloqueada</strong></div>
+export function mostrarPremio(n, celebrar=false) {
+  const r=recompensas[n]
+  if(!r||n>resumen().actual.n)return
+  const img='/guias-pdf/insignia-'+n+'.png', pdf='/guias-pdf/nivel-'+n+'.pdf'
+  premio.innerHTML=`<button type="button" class="ru-x" aria-label="Cerrar">${svg(ic.cerrar)}</button>
+    <div class="ru-carta${quieto?' is-vuelta':''}">
+    <div class="ru-cara ru-frente" aria-hidden="true"><small>Nivel ${n}</small><strong>¡Recompensa desbloqueada!</strong></div>
     <div class="ru-cara ru-dorso">
-      ${final ? `<div class="ru-insignia">${insignia()}</div>` : `<span class="ru-icono">${svg(ic.regalo, 30)}</span>`}
-      <small>Nivel ${n} · ${niveles[n - 1].nombre}</small>
-      <h2 id="ru-premio-t">${r.titulo}</h2>
-      <p>${r.texto}</p>
-      <div class="ru-acciones">
-        ${final
-          ? `<a class="ru-btn" href="/cursos#opciones">Explorar los minicursos ${svg(ic.flecha, 18)}</a>
-             <button type="button" class="ru-btn ru-claro" data-svg>${svg(ic.bajar, 18)} Insignia .svg</button>
-             <a class="ru-btn ru-claro" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}">Compartir en LinkedIn</a>`
-          : `<button type="button" class="ru-btn" data-bajar>${svg(ic.bajar, 18)} Descargar .txt</button>
-             <button type="button" class="ru-btn ru-claro" data-copiar>${svg(ic.copiar, 18)} Copiar</button>`}
-      </div>
-      ${final ? '<p class="ru-nota">La insignia reconoce una práctica guiada, no es una certificación. El beneficio del catálogo lo confirma Andrés al consultar.</p>' : ''}
-      <p class="ru-nota" role="status" data-aviso></p>
-    </div>
-  </div>`
-  const aviso = premio.querySelector('[data-aviso]')
-  premio.querySelector('.ru-x').onclick = () => premio.close()
-  premio.querySelector('[data-bajar]')?.addEventListener('click', () => { descargar(r.archivo, r.contenido); aviso.textContent = 'Descargado: ' + r.archivo })
-  premio.querySelector('[data-copiar]')?.addEventListener('click', () => copiar(r.contenido, aviso))
-  premio.querySelector('[data-svg]')?.addEventListener('click', () => descargar('insignia-ai-champion.svg', insignia(), 'image/svg+xml'))
+     <img src="${img}" width="174" height="174" alt="Insignia de práctica · ${niveles[n-1].nombre}">
+     <small>Nivel ${n} / ${niveles[n-1].xp} XP</small>
+     <h2 id="ru-premio-t">${r.titulo}</h2><p>${r.texto}</p>
+     <div class="ru-acciones">
+      <a class="ru-btn" data-pdf download="Guia-AB-${n}.pdf" href="${pdf}">${svg(ic.bajar,17)} Guía PDF</a>
+      <a class="ru-btn ru-claro" data-png download="Insignia-AB-${n}.png" href="${img}">${svg(ic.bajar,17)} Insignia PNG</a>
+      <button type="button" class="ru-btn ru-claro" data-compartir>Compartir imagen</button>
+     </div>
+     <p role="status" class="ru-nota">Puedes adjuntar el PNG en LinkedIn. Es una insignia de práctica.</p>
+     <a class="ru-link" href="/cursos#opciones">Ver oferta simulada · ${descuento(estado.xp)} % menos ↗</a>
+    </div></div>`
+  premio.querySelector('.ru-x').onclick=()=>premio.close()
+  const share=premio.querySelector('[data-compartir]'), note=premio.querySelector('[role=status]')
+  share.onclick=async()=>{
+    try{
+      const response=await fetch(img)
+      if(!response.ok)throw Error()
+      const file=new File([await response.blob()],'Insignia-AB-'+n+'.png',{type:'image/png'})
+      if(!navigator.canShare?.({files:[file]}))throw Error()
+      await navigator.share({files:[file],title:'Mi ruta de IA con Andrés Barriga'})
+    }catch(e){
+      if(e.name==='AbortError')return
+      note.textContent='Este navegador no permite compartir archivos. Descarga el PNG y adjúntalo a tu publicación.'
+    }
+  }
   if (!premio.open) premio.showModal()
+  premio.scrollTop=0
   if (!quieto) setTimeout(() => premio.querySelector('.ru-carta')?.classList.add('is-vuelta'), 650)
   if (celebrar) confeti()
   premio.querySelector('.ru-x').focus()
@@ -415,7 +299,7 @@ const ofertas = document.querySelectorAll('.ac-offer,.vitrina,.juego,.ab-foot,fo
 const vigia = new IntersectionObserver(es => { for (const e of es) e.target.ruVisible = e.isIntersecting; tapado = [...ofertas].some(o => o.ruVisible); mirarDock() })
 ofertas.forEach(o => vigia.observe(o))
 function mirarDock() {
-  const ver = !document.querySelector('.atlas') && !dockCerrado && estado.xp > 0 && scrollY > innerHeight * .6 && !tapado && !location.pathname.startsWith('/contacto')
+  const ver = !document.querySelector('.atlas,.academia,.ab-story,.archivo') && !dockCerrado && estado.xp > 0 && scrollY > innerHeight * .6 && !tapado && !location.pathname.startsWith('/contacto')
   if (ver && dock.hidden) { pintarDock(); dock.hidden = false; requestAnimationFrame(() => dock.classList.add('is-on')) }
   else if (!ver && dock.classList.contains('is-on')) dock.classList.remove('is-on')
   else if (ver) dock.classList.add('is-on')
@@ -435,7 +319,7 @@ function pintarVitrina() {
   })
   const practicados = Object.values(av).filter(c => c.hechos).length
   const nota = document.querySelector('[data-vitrina-nota]')
-  if (nota) nota.textContent = practicados >= 2 ? `Ya practicaste ${practicados} de 3 temas: el catálogo completo te deja seguir con los tres.` : practicados ? 'Practica un tema más y te mostramos qué opción te conviene.' : 'Propuesta piloto de acceso por un mes.'
+  if (nota) nota.textContent = practicados ? `Has practicado ${practicados} de 3 temas.` : 'Prueba gratuita · 15 minutos por clase'
   const cta = document.querySelector('[data-vitrina-cta] span')
   if (cta && practicados >= 2) cta.textContent = 'Ver el catálogo completo'
 }
@@ -482,6 +366,10 @@ export function ganar({ id, xp, texto, origen, tema, ruta }) {
   brindis(xp, texto || 'Avance registrado', origen)
   vivo.textContent = `Ganaste ${xp} puntos de experiencia. Total ${estado.xp}.`
   setTimeout(() => pintarHud(true), quieto ? 0 : 750)
+  if(id.startsWith('escena:')) {
+    if(despues.n>antes.n)confeti()
+    return
+  }
   if (despues.n > antes.n) {
     // Varios niveles de golpe se celebran uno a uno, sin solaparse.
     for (let n = antes.n + 1; n <= despues.n; n++) {
@@ -537,9 +425,9 @@ function pintarMapas() {
     if (estadoTxt) estadoTxt.textContent = r.xp ? `Vas en el nivel ${r.actual.n} · ${r.actual.nombre} · ${r.xp} XP` : 'Aún no empiezas. El primer reto toma 3 minutos.'
     const cta = mapa.querySelector('[data-ruta-cta]')
     if (cta && r.xp) {
-      const [, t, href] = pendientes(1)[0] || [null, 'Usar mi pase', '/cursos#opciones']
+      const [, t, href] = pendientes(1)[0] || [null, 'Probar el catálogo', '/cursos#opciones']
       cta.href = href
-      cta.querySelector('span').textContent = r.siguiente ? 'Seguir: ' + t : 'Usar mi pase'
+      cta.querySelector('span').textContent = r.siguiente ? 'Seguir: ' + t : 'Probar el catálogo'
     }
   }
 }
@@ -551,8 +439,8 @@ function pintarCursos() {
   const hechos = estado.temas.length
   zona.querySelector('[data-temas]').innerHTML = temas.map(t => `<li class="${estado.temas.includes(t) ? 'is-hecho' : ''}">${estado.temas.includes(t) ? svg(ic.bien, 15) : ''}${{ reuniones: 'Reuniones', excel: 'Excel', proyectos: 'Apps Script' }[t]}</li>`).join('')
   zona.querySelector('[data-cursos-txt]').textContent = r.xp
-    ? (hechos >= 2 ? `Ya practicaste ${hechos} de 3 temas. Con el catálogo completo sigues donde lo dejaste, sin pagar tema por tema.` : `Practicaste ${hechos} de 3 temas. Cada reto o lección suma XP y desbloquea material de la clase.`)
-    : 'Practica gratis: cada reto o lección suma XP y desbloquea material de la clase. Al llegar a AI Champion obtienes tu pase al catálogo.'
+    ? `${r.xp} XP · ${descuento(r.xp)} % de descuento en la simulación`
+    : 'Cada nivel desbloquea una guía PDF y una insignia.'
   zona.querySelector('[data-premios]').innerHTML = [2, 3, 4, 5, 6].map(n => {
     const abierto = r.xp >= niveles[n - 1].xp && r.xp > 0
     return `<li class="${abierto ? 'is-abierto' : ''}">${abierto ? `<button type="button" data-premio="${n}">` : '<div>'}<span>${svg(abierto ? ic.regalo : ic.candado, 18)}</span><b>${recompensas[n].titulo}</b><small>${abierto ? 'Abrir' : niveles[n - 1].nombre + ' · ' + niveles[n - 1].xp + ' XP'}</small>${abierto ? '</button>' : '</div>'}</li>`
@@ -567,14 +455,14 @@ function pintarCursos() {
   const recomendar = hechos >= 2 || r.actual.n >= 5
   if (cat && recomendar && !oferta.dataset.ruRecomendado) {
     oferta.dataset.ruRecomendado = '1'
-    cat.click()
+    if (!new URLSearchParams(location.search).has('tema') && !oferta.dataset.manual) cat.click()
     cat.classList.add('ru-recomendado')
   }
   if (recomendar) {
     if (!cinta) { cinta = h('p', 'ru-cinta'); oferta.querySelector('.ac-plans')?.prepend(cinta) }
     cinta.innerHTML = r.actual.n === 6
-      ? `${svg(ic.regalo, 17)} Ruta AI Champion completa. Puedes descargar tu insignia en el pasaporte.`
-      : `${svg(ic.bien, 17)} Recomendado para ti: ya practicaste ${hechos} de 3 temas.`
+      ? `${svg(ic.regalo, 17)} Ruta completada · Insignia disponible`
+      : `${svg(ic.bien, 17)} Tu ruta · ${r.xp} XP`
   }
 }
 

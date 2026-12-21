@@ -66,7 +66,7 @@ else if (intro) {
     for (const p of part) {
       const k = Math.min(1, Math.max(0, (e - p.d) / (DUR - 420))), q = 1 - Math.pow(1 - k, 3)
       const x = p.x + (p.tx - p.x) * q, y = p.y + (p.ty - p.y) * q
-      ctx.fillStyle = k >= 1 ? '#c98945' : '#c6ac8f'
+      ctx.fillStyle = k >= 1 ? '#ffffff' : '#bcbcbc'
       ctx.globalAlpha = .35 + .65 * q
       ctx.fillRect(x, y, p.s, p.s)
     }

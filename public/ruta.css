@@ -3,11 +3,11 @@
 
 /* HUD */
 .ru-hud{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:#ffffff;border-radius:60px;padding:4px 14px 4px 4px;min-height:49px;transition:border-color .2s,transform .2s,box-shadow .2s}
-.ru-hud:hover{border-color:var(--pine);transform:translateY(-1px);box-shadow:0 6px 18px -10px rgba(34,51,59,.5)}
+.ru-hud:hover{border-color:var(--pine);transform:translateY(-1px);box-shadow:0 6px 18px -10px rgba(47,47,47,.5)}
 .ru-ring{position:relative;width:40px;height:40px;display:grid;place-items:center}
 .ru-ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
 .ru-ring circle{fill:none;stroke-width:3.4}
-.ru-ring-bg{stroke:#e4dbd2}
+.ru-ring-bg{stroke:#dddddd}
 .ru-ring-fg{stroke:var(--pine);stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
 .ru-ring b{font-size:15px;font-weight:750;color:var(--deep);position:relative}
 .ru-hud-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1;text-align:left}
@@ -16,7 +16,7 @@
 .ru-hud.is-nuevo .ru-ring{background:var(--lime);border-radius:50%;animation:ru-late 2.4s ease-in-out infinite}
 .ru-hud.is-pulso .ru-ring{animation:ru-pulso .7s cubic-bezier(.2,1.6,.4,1)}
 @keyframes ru-pulso{40%{transform:scale(1.28)}100%{transform:scale(1)}}
-@keyframes ru-late{0%,100%{box-shadow:0 0 0 0 rgba(201,137,69,.9)}50%{box-shadow:0 0 0 8px rgba(201,137,69,0)}}
+@keyframes ru-late{0%,100%{box-shadow:0 0 0 0 rgba(148,148,148,.9)}50%{box-shadow:0 0 0 8px rgba(148,148,148,0)}}
 
 /* Capa de efectos */
 .ru-capa{position:fixed;inset:0;pointer-events:none;z-index:80}
@@ -25,7 +25,7 @@
 @keyframes ru-chispa{to{transform:translate(var(--dx),var(--dy)) rotate(calc(var(--r) + 220deg)) scale(.2);opacity:0}}
 .ru-moneda{position:fixed;margin:-18px 0 0 -18px;width:36px;height:36px;border-radius:50%;background:var(--lime);color:var(--deep);font:800 12px/36px DM,Arial,sans-serif;text-align:center;font-style:normal;box-shadow:0 6px 16px -6px rgba(0,0,0,.4);animation:ru-vuelo .8s cubic-bezier(.5,-.3,.6,1) forwards}
 @keyframes ru-vuelo{0%{transform:translate(0,0) scale(.6)}25%{transform:translate(calc(var(--tx)*.1),calc(var(--ty)*.1 - 40px)) scale(1.15)}100%{transform:translate(var(--tx),var(--ty)) scale(.5);opacity:.2}}
-.ru-toast{position:fixed;right:clamp(16px,4vw,48px);top:104px;display:flex;align-items:center;gap:12px;background:var(--deep);color:#ffffff;border-radius:16px;padding:12px 18px 12px 12px;box-shadow:0 18px 40px -18px rgba(15,22,26,.8);animation:ru-entra .5s cubic-bezier(.2,1.4,.4,1);transition:opacity .5s,transform .5s}
+.ru-toast{position:fixed;right:clamp(16px,4vw,48px);top:104px;display:flex;align-items:center;gap:12px;background:var(--deep);color:#ffffff;border-radius:16px;padding:12px 18px 12px 12px;box-shadow:0 18px 40px -18px rgba(20,20,20,.8);animation:ru-entra .5s cubic-bezier(.2,1.4,.4,1);transition:opacity .5s,transform .5s}
 .ru-toast b{background:var(--lime);color:var(--deep);border-radius:10px;padding:8px 10px;font-size:17px;letter-spacing:-.5px}
 .ru-toast span{font-size:15px;font-weight:550}
 .ru-toast.is-fuera{opacity:0;transform:translateY(-12px)}
@@ -39,17 +39,17 @@
 .ru-telon.is-in div{opacity:1;transform:none}
 .ru-telon span{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--lime);font-weight:700}
 .ru-telon strong{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(64px,12vw,170px);line-height:1;letter-spacing:-.03em;margin:12px 0}
-.ru-telon p{font-size:clamp(17px,1.6vw,22px);color:#e1d8ce;margin:0}
+.ru-telon p{font-size:clamp(17px,1.6vw,22px);color:#dadada;margin:0}
 .ru-confeti{position:fixed;inset:0;width:100vw;height:100vh;z-index:120;pointer-events:none}
 
 /* Diálogos */
 .ru-premio,.ru-pasaporte{border:0;padding:0;background:transparent;color:var(--ink);overflow:visible;max-height:94dvh}
-.ru-premio::backdrop,.ru-pasaporte::backdrop{background:rgba(15,22,26,.72);backdrop-filter:blur(6px)}
+.ru-premio::backdrop,.ru-pasaporte::backdrop{background:rgba(20,20,20,.72);backdrop-filter:blur(6px)}
 .ru-premio[open]{animation:ru-entra .45s cubic-bezier(.2,1.3,.4,1)}
 .ru-x{position:absolute;right:-6px;top:-6px;z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:#ffffff;color:var(--ink);display:grid;place-items:center;box-shadow:0 6px 18px -8px rgba(0,0,0,.5)}
 .ru-carta{position:relative;width:min(92vw,420px);min-height:400px;perspective:1400px}
 .ru-cara{position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;transition:transform .9s cubic-bezier(.3,1.25,.4,1);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:34px 28px}
-.ru-frente{background:radial-gradient(circle at 50% 30%,#2a3f49,var(--deep) 70%);color:#ffffff;gap:10px}
+.ru-frente{background:radial-gradient(circle at 50% 30%,#3a3a3a,var(--deep) 70%);color:#ffffff;gap:10px}
 .ru-frente strong{font-size:28px;letter-spacing:-1px;font-weight:600}
 .ru-frente small,.ru-dorso small{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--lime);font-weight:700}
 .ru-candado{width:88px;height:88px;border-radius:50%;background:var(--lime);color:var(--deep);display:grid;place-items:center;animation:ru-late 1.6s infinite}
@@ -60,13 +60,13 @@
 .ru-dorso h2{font-size:clamp(30px,3vw,38px);letter-spacing:-.05em;line-height:1.05;margin:0;font-weight:560}
 .ru-dorso p{margin:0;color:var(--text);font-size:16px;line-height:1.5}
 .ru-icono{width:62px;height:62px;border-radius:50%;background:var(--lime);display:grid;place-items:center;color:var(--deep)}
-.ru-insignia svg{width:150px;height:150px;border-radius:24px;box-shadow:0 18px 40px -20px rgba(15,22,26,.8);animation:ru-gira 1.2s cubic-bezier(.2,1.3,.4,1)}
+.ru-insignia svg{width:150px;height:150px;border-radius:24px;box-shadow:0 18px 40px -20px rgba(20,20,20,.8);animation:ru-gira 1.2s cubic-bezier(.2,1.3,.4,1)}
 @keyframes ru-gira{from{transform:rotate(-25deg) scale(.4)}}
 .ru-acciones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
 .ru-btn{display:inline-flex;align-items:center;gap:9px;border-radius:50px;padding:12px 19px;min-height:46px;background:var(--deep);color:#ffffff;border:1px solid var(--deep);font-weight:600;font-size:15px;text-decoration:none;transition:transform .2s,background .2s}
 .ru-btn:hover{transform:translateY(-2px);background:var(--pine)}
-.ru-btn.ru-claro{background:transparent;color:var(--ink);border-color:#af9a83}
-.ru-btn.ru-claro:hover{background:#ede5dc}
+.ru-btn.ru-claro{background:transparent;color:var(--ink);border-color:#9e9e9e}
+.ru-btn.ru-claro:hover{background:#e6e6e6}
 .ru-nota{font-size:13px!important;color:var(--text)}
 .ru-nota a{color:var(--pine)}
 
@@ -74,29 +74,29 @@
 .ru-pasaporte[open]{animation:ru-entra .4s cubic-bezier(.2,1.2,.4,1)}
 .ru-pasaporte>*:not(.ru-x){margin:0}
 .ru-pasaporte{background:var(--paper);border-radius:26px;padding:30px clamp(20px,4vw,34px) 24px;overflow:auto}
-.ru-pasaporte .ru-x{right:14px;top:14px;box-shadow:none;background:#e8e0d8}
+.ru-pasaporte .ru-x{right:14px;top:14px;box-shadow:none;background:#e2e2e2}
 .ru-eyebrow{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--pine);font-weight:720}
 .ru-pasaporte h2{font-size:clamp(30px,4vw,40px);letter-spacing:-.05em;font-weight:560;margin:8px 0 16px!important}
 .ru-pasaporte h2 em{font-family:var(--serif);font-weight:400;color:var(--pine)}
-.ru-barra{height:10px;background:#e4dbd2;border-radius:10px;overflow:hidden}
-.ru-barra i{display:block;height:100%;background:linear-gradient(90deg,var(--pine),#59869a,var(--lime));border-radius:10px;animation:ru-crece 1s cubic-bezier(.2,.8,.2,1)}
+.ru-barra{height:10px;background:#dddddd;border-radius:10px;overflow:hidden}
+.ru-barra i{display:block;height:100%;background:linear-gradient(90deg,var(--pine),#7b7b7b,var(--lime));border-radius:10px;animation:ru-crece 1s cubic-bezier(.2,.8,.2,1)}
 @keyframes ru-crece{from{width:0}}
 .ru-meta{font-size:14px;color:var(--text);margin-top:9px!important}
 .ru-niveles{list-style:none;padding:0;margin:20px 0 6px!important;display:grid;gap:2px}
 .ru-niveles li{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);position:relative}
-.ru-nodo{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #c3b6a7;font-weight:700;font-size:14px;color:var(--text)}
+.ru-nodo{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #b8b8b8;font-weight:700;font-size:14px;color:var(--text)}
 .is-hecho .ru-nodo{background:var(--pine);border-color:var(--pine);color:#ffffff}
-.is-actual .ru-nodo{box-shadow:0 0 0 5px rgba(198,172,143,.9)}
+.is-actual .ru-nodo{box-shadow:0 0 0 5px rgba(176,176,176,.9)}
 .ru-niveles b{display:block;font-size:16px;letter-spacing:-.3px}
 .ru-niveles small{font-size:12.5px;color:var(--text)}
 .ru-mini{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border-radius:30px;padding:7px 12px;border:1px solid transparent;background:var(--lime);color:var(--deep);text-align:left}
-button.ru-mini:hover{background:#e8d9c6}
-.ru-mini.is-bloq{background:transparent;color:#3c5866;border-color:var(--line);font-weight:500}
+button.ru-mini:hover{background:#dbdbdb}
+.ru-mini.is-bloq{background:transparent;color:#515151;border-color:var(--line);font-weight:500}
 .ru-pasaporte h3{font-size:14px;letter-spacing:1.4px;text-transform:uppercase;color:var(--pine);margin:18px 0 8px!important}
 .ru-sig{display:grid;gap:8px}
 .ru-sig a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-radius:14px;background:#ffffff;border:1px solid var(--line);text-decoration:none;font-weight:600;transition:transform .2s,border-color .2s}
 .ru-sig a:hover{transform:translateX(4px);border-color:var(--pine)}
-.ru-sig b{background:#e6d7c7;border-radius:20px;padding:3px 10px;font-size:13px;color:var(--deep);white-space:nowrap}
+.ru-sig b{background:#dadada;border-radius:20px;padding:3px 10px;font-size:13px;color:var(--deep);white-space:nowrap}
 .ru-pasaporte>.ru-btn{margin-top:16px}
 .ru-pasaporte>.ru-nota{margin-top:16px!important}
 
@@ -110,14 +110,14 @@ button.ru-mini:hover{background:#e8d9c6}
 .ru-cursos h2 em{font-family:var(--serif);font-weight:400;color:var(--pine)}
 .ru-cursos p{margin:0;color:var(--text);font-size:15.5px;line-height:1.5}
 .ru-temas{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:14px 0 0}
-.ru-temas li{display:inline-flex;align-items:center;gap:5px;border:1px dashed #b3a28e;border-radius:30px;padding:5px 12px;font-size:13.5px;font-weight:600;color:var(--text)}
+.ru-temas li{display:inline-flex;align-items:center;gap:5px;border:1px dashed #a5a5a5;border-radius:30px;padding:5px 12px;font-size:13.5px;font-weight:600;color:var(--text)}
 .ru-temas li.is-hecho{background:var(--pine);border:1px solid var(--pine);color:#ffffff}
 .ru-premios{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:0;margin:0}
-.ru-premios li>*{width:100%;height:100%;min-height:118px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border-radius:16px;padding:14px 12px;background:#eee8e2;border:1px solid transparent;color:#3c5866}
-.ru-premios span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e4dbd2}
+.ru-premios li>*{width:100%;height:100%;min-height:118px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border-radius:16px;padding:14px 12px;background:#e9e9e9;border:1px solid transparent;color:#515151}
+.ru-premios span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#dddddd}
 .ru-premios b{font-size:14px;line-height:1.2;color:var(--ink);letter-spacing:-.2px}
 .ru-premios small{font-size:12px;margin-top:auto}
-.ru-premios .is-abierto button{background:var(--deep);color:#e1d8ce;transition:transform .25s}
+.ru-premios .is-abierto button{background:var(--deep);color:#dadada;transition:transform .25s}
 .ru-premios .is-abierto button:hover{transform:translateY(-4px) rotate(-1deg)}
 .ru-premios .is-abierto b{color:#ffffff}
 .ru-premios .is-abierto span{background:var(--lime);color:var(--deep);animation:ru-late 2.4s infinite}
