@@ -1,0 +1,13 @@
+{
+  "name": "barriga-ia",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "start": "node src/serve.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.cjs"
+  },
+  "engines": { "node": ">=22" }
+}
