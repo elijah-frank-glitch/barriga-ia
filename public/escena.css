@@ -1,0 +1,206 @@
+/* ===== Escena · capa visual de la versión B =====
+   Paleta oficial de la marca de Andrés: crema #EAE0D5, negro cálido #0A0908,
+   petróleo #22333B, marrón #5E503F, bronce #C6AC8F y cobre #C98945 (el metal de los logros).
+   Una sola familia tipográfica en los titulares; el movimiento responde a lo que hace la persona. */
+:root{--noche:#0a0908;--cobre:#c98945;--bronce:#c6ac8f;--crema:#eae0d5;--suave:cubic-bezier(.16,1,.3,1)}
+body{background:var(--paper)}
+::selection{background:var(--deep);color:var(--crema)}
+:focus-visible{outline-color:var(--cobre);box-shadow:0 0 0 4px var(--noche)}
+
+/* Titulares: sin palabra destacada en otra fuente; el tratamiento es el tamaño y la entrada. */
+.ab-wrap em,.ru-pasaporte h2 em,.ru-cursos h2 em{font:inherit;color:inherit;letter-spacing:inherit}
+.ab-wrap h2{font-weight:500;letter-spacing:-.055em}
+.pill.lime{background:var(--bronce);color:var(--noche)}
+.pill.lime:hover{background:var(--crema);color:var(--noche)}
+.pill.ink:hover{background:var(--noche)}
+
+/* Grano de papel sobre toda la página. */
+body:after{content:"";position:fixed;inset:-50%;z-index:300;pointer-events:none;opacity:.07;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* Titulares partidos en palabras. */
+[data-split].is-partido .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+[data-split].is-partido .w>span{display:inline-block;transform:translateY(105%) rotate(4deg);transform-origin:0 100%;transition:transform 1s var(--suave) calc(var(--n)*55ms)}
+[data-split].is-partido.is-in .w>span{transform:none}
+
+/* Marquesina: la segunda línea en contorno de bronce. */
+.mq{background:var(--noche)}
+.mq-track i{color:var(--cobre)}
+.mq-line+.mq-line .mq-track{font-family:inherit;font-style:normal;font-weight:600;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.2px var(--bronce)}
+.mq-line+.mq-line .mq-track i{color:var(--cobre);-webkit-text-stroke:0}
+
+/* ---------- Intro de la portada ---------- */
+.intro{position:fixed;inset:0;z-index:400;background:var(--noche);color:var(--crema);clip-path:inset(0 0 0 0);transition:clip-path 1s cubic-bezier(.76,0,.24,1);animation:intro-falla .01s 3.2s forwards}
+.sin-intro .intro{display:none}
+.intro canvas{position:absolute;inset:0;width:100%;height:100%}
+.intro.is-fuera{clip-path:inset(0 0 100% 0)}
+.intro-nombre{position:absolute;left:var(--edge);bottom:clamp(24px,5vh,48px);margin:0;font-size:15px;letter-spacing:-.2px;font-weight:550}
+.intro-cuenta{position:absolute;right:var(--edge);bottom:clamp(10px,3vh,30px);margin:0;font-size:clamp(64px,13vw,190px);line-height:.8;font-weight:300;letter-spacing:-.06em;color:var(--bronce);font-variant-numeric:tabular-nums}
+@keyframes intro-falla{to{visibility:hidden}}
+.con-intro body{overflow:hidden}
+.intro-on .home-hero h1>span{animation-delay:1.55s}
+.intro-on .home-hero h1>span:nth-of-type(2){animation-delay:1.67s}
+.intro-on .hero-copy>p,.intro-on .path-links,.intro-on .hero-minor{animation-delay:1.8s}
+.intro-on .hero-visual{animation-delay:1.6s}
+
+/* ---------- Cursor ---------- */
+.cursor{position:fixed;left:0;top:0;z-index:500;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:1px solid var(--cobre);pointer-events:none;opacity:0;display:grid;place-items:center;transition:width .35s var(--suave),height .35s var(--suave),margin .35s var(--suave),background .3s,opacity .3s}
+.cursor.is-vivo{opacity:1}
+.cursor.is-sobre{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(201,137,69,.14)}
+.cursor.is-palabra{width:92px;height:92px;margin:-46px 0 0 -46px;background:var(--cobre);border-color:var(--cobre)}
+.cursor span{font-size:12.5px;font-weight:650;color:var(--noche);letter-spacing:-.2px;opacity:0;transition:opacity .2s;white-space:nowrap}
+.cursor.is-palabra span{opacity:1}
+dialog[open]~.cursor{z-index:2147483647}
+
+/* ---------- Imagen flotante de las listas ---------- */
+.flota{position:fixed;left:0;top:0;z-index:60;width:clamp(220px,20vw,300px);aspect-ratio:4/5;margin:-130px 0 0 34px;pointer-events:none}
+.flota img{width:100%;height:100%;object-fit:cover;border-radius:14px;clip-path:inset(100% 0 0 0 round 14px);transform:scale(1.15);transition:clip-path .6s var(--suave),transform .8s var(--suave);box-shadow:0 30px 60px -30px rgba(10,9,8,.6)}
+.flota.is-on img{clip-path:inset(0 0 0 0 round 14px);transform:none}
+
+/* ---------- Galería de evidencia: contador fijo ---------- */
+.pila-list{position:relative}
+.pila-cont{position:sticky;top:calc(clamp(16px,6vh,60px) + 22px);z-index:20;height:0;display:flex;justify-content:flex-end;pointer-events:none;padding-right:clamp(20px,2.4vw,34px)}
+.pila-cont p{margin:0;display:flex;align-items:baseline;gap:6px;font-size:15px;font-weight:600;color:var(--crema);font-variant-numeric:tabular-nums;background:rgba(10,9,8,.42);backdrop-filter:blur(8px);padding:8px 16px 10px;border-radius:40px;height:max-content}
+.pila-cont p span{font-size:30px;letter-spacing:-.05em;color:var(--bronce)}
+.pila-cont ol{display:none}
+.pila-head{align-items:end}
+
+/* ---------- Juego «¿Quién hace esta tarea?» ---------- */
+.juego{background:var(--noche);color:var(--crema);padding-block:clamp(80px,10vw,150px);overflow:hidden}
+.juego-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,6vw,110px);align-items:center}
+.juego .ab-wrap h2,.juego h2{color:var(--crema);font-size:clamp(48px,6.4vw,104px);line-height:.95;letter-spacing:-.065em;margin:0 0 28px}
+.juego .juego-head p{color:#cbbfb1;font-size:18px;line-height:1.5;max-width:30em;margin:0 0 16px}
+.juego .juego-head .juego-premio{color:var(--bronce);font-size:15px}
+.juego-head .juego-premio b{color:var(--cobre)}
+.juego-lista{display:grid;gap:10px;padding-left:1.2em;margin:0}
+.juego-lista span{display:block;color:#cbbfb1;font-size:14px}
+.juego-mesa{position:relative}
+.jg-marcador{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;color:#a99d90;margin-bottom:18px;font-variant-numeric:tabular-nums}
+.jg-racha{color:var(--noche);background:var(--cobre);border-radius:30px;padding:4px 12px;opacity:0;transform:scale(.6);transition:opacity .3s,transform .4s cubic-bezier(.3,1.6,.5,1)}
+.jg-racha.is-viva{opacity:1;transform:none}
+.jg-mazo{position:relative;height:clamp(230px,22vw,270px);perspective:1200px}
+.jg-carta{position:absolute;inset:0;background:var(--crema);color:var(--noche);border-radius:22px;padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;justify-content:space-between;
+ transform:translateY(calc(var(--d)*-14px)) scale(calc(1 - var(--d)*.05)) rotate(calc(var(--d)*-1.6deg));transform-origin:50% 100%;
+ box-shadow:0 30px 50px -30px rgba(0,0,0,.8);transition:transform .5s var(--suave),background .3s;user-select:none;-webkit-user-select:none}
+.jg-carta:not(.is-arriba){background:#d9cdbf;filter:brightness(calc(1 - var(--d)*.18))}
+.jg-carta.is-arriba{cursor:grab;touch-action:none;animation:carta-entra .55s var(--suave)}
+.jg-carta.is-agarrada{cursor:grabbing;transition:none;box-shadow:0 50px 80px -30px rgba(0,0,0,.9)}
+.juego .jg-carta p{color:var(--noche);margin:0;font-size:clamp(23px,2.3vw,32px);line-height:1.12;letter-spacing:-.04em;font-weight:520;max-width:16em}
+.jg-num{font-size:13px;font-weight:700;color:var(--text)}
+.jg-mano{align-self:flex-end;font-size:12.5px;font-weight:650;color:var(--text);display:flex;gap:6px;align-items:center}
+.jg-mano:before{content:"";width:22px;height:1px;background:currentColor}
+.jg-carta.is-error{animation:carta-no .45s}
+@keyframes carta-entra{from{transform:translateY(-14px) scale(.95) rotate(-1.6deg)}}
+@keyframes carta-no{20%,60%{translate:-10px 0}40%,80%{translate:10px 0}}
+.juego .jg-pista{min-height:3.2em;margin:18px 0 14px;font-size:15px;line-height:1.45;color:#cbbfb1}
+.jg-pista b{color:var(--crema)}
+.jg-cajas{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.jg-caja{position:relative;text-align:left;display:grid;gap:3px;padding:18px 18px 16px;border-radius:18px;border:1px solid rgba(234,224,213,.16);background:#151a1d;color:var(--crema);transition:border-color .25s,transform .35s var(--suave),background .25s}
+.jg-caja:hover,.jg-caja.is-sobre{border-color:var(--cobre);transform:translateY(-4px);background:#1b2a31}
+.jg-ico{color:var(--cobre);margin-bottom:8px}
+.jg-caja b{font-size:17px;letter-spacing:-.4px;font-weight:600}
+.jg-caja small{font-size:13px;color:#a99d90}
+.jg-caja kbd{display:none;position:absolute;top:14px;right:16px;font:600 11px/1 inherit;color:#7d7266;border:1px solid #3a3530;border-radius:5px;padding:3px 5px}
+.jg-cuenta{position:absolute;right:16px;top:10px;font-size:28px;font-weight:300;letter-spacing:-.05em;color:var(--bronce);font-variant-numeric:tabular-nums}
+.jg-caja.is-bien{animation:caja-bien .7s}
+.jg-caja.is-mal{animation:caja-mal .5s}
+@keyframes caja-bien{30%{background:var(--cobre);color:var(--noche);transform:scale(1.04)}}
+@keyframes caja-mal{30%{border-color:#b5573c;background:#2b1713}}
+.jg-final{position:absolute;inset:-6px 0 auto;background:var(--crema);color:var(--noche);border-radius:22px;padding:clamp(24px,2.6vw,36px);animation:carta-entra .6s var(--suave);z-index:2}
+.juego .jg-nota{display:flex;align-items:baseline;gap:8px;margin:0 0 6px}
+.jg-nota strong{font-size:72px;font-weight:300;letter-spacing:-.07em;line-height:1;color:var(--deep)}
+.jg-nota span{font-size:18px;color:var(--text)}
+.jg-final h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.04em;line-height:1.1;margin:0 0 10px;font-weight:560}
+.juego .jg-final h3{color:var(--noche)}.juego .jg-final>p{margin:0 0 14px;color:var(--text);line-height:1.45}
+.jg-mapa{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px;font-size:15px}
+.jg-mapa li{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;border-top:1px solid var(--line);padding-top:8px}
+.jg-mapa a{font-weight:600;color:var(--deep)}
+.jg-acciones{display:flex;gap:12px;flex-wrap:wrap}
+.juego:has(.jg-final) .jg-mazo{height:auto;min-height:380px}
+.juego:has(.jg-final) .jg-cajas{opacity:.45;pointer-events:none}
+
+/* ---------- Vitrina de minicursos ---------- */
+.vitrina{padding-block:clamp(80px,9vw,140px)}
+.vitrina-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:end;margin-bottom:clamp(30px,4vw,56px)}
+.vitrina .ab-wrap h2{font-size:clamp(44px,5.6vw,92px);line-height:.96;letter-spacing:-.065em}
+.vitrina .vitrina-head p{color:var(--text);font-size:18px;line-height:1.5}
+.vitrina-lista{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--noche)}
+.vitrina-lista a{position:relative;display:grid;grid-template-columns:40px 130px minmax(0,1fr) 200px 40px;align-items:center;gap:20px;padding:clamp(22px,2.6vw,36px) 6px;border-top:1px solid var(--noche);text-decoration:none;color:var(--noche);isolation:isolate;overflow:hidden}
+.vitrina-lista a:before{content:"";position:absolute;inset:0;background:var(--deep);z-index:-1;transform:scaleY(0);transform-origin:50% 100%;transition:transform .55s var(--suave)}
+.vitrina-lista a:is(:hover,:focus-visible){color:var(--crema)}
+.vitrina-lista a:is(:hover,:focus-visible):before{transform:scaleY(1);transform-origin:50% 0}
+.v-n{font-size:14px;font-weight:650;color:var(--text);transition:color .3s}
+.v-tema{font-size:14px;font-weight:600;color:var(--text);transition:color .3s}
+.vitrina-lista a:hover :is(.v-n,.v-tema){color:var(--bronce)}
+.v-titulo{font-size:clamp(24px,2.7vw,42px);letter-spacing:-.05em;line-height:1.05;font-weight:500;transition:transform .55s var(--suave)}
+.vitrina-lista a:hover .v-titulo{transform:translateX(14px)}
+.v-avance{display:grid;gap:7px}
+.v-barra{height:4px;border-radius:4px;background:rgba(10,9,8,.12);overflow:hidden}
+.vitrina-lista a:hover .v-barra{background:rgba(234,224,213,.2)}
+.v-barra i{display:block;height:100%;width:calc(var(--p,0)*100%);background:var(--cobre);border-radius:4px;transition:width 1.2s var(--suave)}
+.v-avance small{font-size:12.5px;color:var(--text);transition:color .3s}
+.vitrina-lista a:hover .v-avance small{color:#cbbfb1}
+.v-avance.is-empezado small{color:var(--deep);font-weight:650}
+.vitrina-lista svg{transition:transform .45s var(--suave)}
+.vitrina-lista a:hover svg{transform:rotate(-45deg)}
+.vitrina-pie{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:34px}
+.vitrina .vitrina-pie p{margin:0;color:var(--text);font-size:15px}
+
+/* ---------- Barra «Tu plan» ---------- */
+.ru-dock{position:fixed;left:50%;bottom:18px;z-index:70;border:1px solid rgba(234,224,213,.18);display:flex;align-items:center;gap:14px;padding:9px 10px 9px 10px;border-radius:60px;background:var(--noche);color:var(--crema);box-shadow:0 24px 50px -20px rgba(10,9,8,.7);transform:translate(-50%,140%);transition:transform .6s var(--suave);max-width:calc(100vw - 24px)}
+.ru-dock.is-on{transform:translate(-50%,0)}
+.ru-dock-n{width:40px;height:40px;border-radius:50%;background:var(--cobre);color:var(--noche);display:grid;place-items:center;font-weight:700;flex-shrink:0}
+.ru-dock p{margin:0;color:inherit;display:grid;line-height:1.25;min-width:0}
+.ru-dock p b{font-size:14.5px;font-weight:620;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ru-dock p small{font-size:12.5px;color:#a99d90}
+.ru-dock-ir{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:40px;background:var(--crema);color:var(--noche);font-weight:650;font-size:14px;padding:11px 16px;white-space:nowrap;transition:background .25s}
+.ru-dock-ir:hover{background:var(--bronce)}
+.ru-dock-x{border:0;background:none;color:#a99d90;padding:8px;border-radius:50%;display:grid}
+.ru-dock-x:hover{color:var(--crema)}
+
+/* ---------- Plan dentro del pasaporte ---------- */
+.ru-plan{margin:22px 0 6px;padding:20px;border-radius:18px;background:var(--noche);color:var(--crema)}
+.ru-plan h3{margin:0 0 12px!important;color:var(--crema)}
+.ru-plan ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:4px}
+.ru-plan li a{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:10px 0;border-top:1px solid rgba(234,224,213,.14);text-decoration:none}
+.ru-plan li a>span:first-child{display:grid}
+.ru-plan li b{font-size:15.5px}
+.ru-plan li small{font-size:12.5px;color:#a99d90}
+.ru-plan-p{display:grid;gap:5px;min-width:120px;text-align:right}
+.ru-plan-p i{display:block;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--cobre) calc(var(--p)*100%),rgba(234,224,213,.16) 0)}
+.ru-plan>p{font-size:14px;color:#cbbfb1;margin:0 0 14px}
+.ru-plan .ru-btn{background:var(--cobre);color:var(--noche)}
+
+/* ---------- Ajustes de la paleta en piezas existentes ---------- */
+.ruta-camino li:last-child{background:var(--noche);border-color:var(--noche)}
+.ruta-camino li:last-child .ruta-nodo{background:var(--cobre);color:var(--noche)}
+.ruta-camino:after{background:linear-gradient(var(--deep),var(--cobre))}
+.ru-hud .ru-ring-fg{stroke:var(--cobre)}
+
+@media (max-width:900px){
+ .juego-grid,.vitrina-head{grid-template-columns:1fr}
+ .vitrina-lista a{grid-template-columns:28px minmax(0,1fr) 30px;gap:6px 14px}
+ .v-tema{grid-column:2}
+ .v-titulo{grid-column:2;grid-row:2}
+ .v-avance{grid-column:2;grid-row:3;max-width:260px}
+ .vitrina-lista svg{grid-column:3;grid-row:1/4}
+ .v-n{grid-row:1}
+}
+@media (max-width:640px){
+ .jg-cajas{gap:8px}
+ .jg-caja{padding:14px 12px 12px}
+ .jg-caja small,.jg-caja kbd{display:none}
+ .jg-caja b{font-size:15px}
+ .jg-cuenta{font-size:22px;right:12px;bottom:10px}
+ .jg-mazo{height:230px}
+ .ru-dock{gap:10px;bottom:12px;left:12px;right:12px;transform:translateY(140%);max-width:none}
+ .ru-dock.is-on{transform:none}
+ .ru-dock p small{display:none}
+ .ru-dock-ir{padding:10px 13px}
+ .pila-cont p span{font-size:24px}
+}
+@media (hover:none),(pointer:coarse){.cursor,.flota{display:none}}
+@media (prefers-reduced-motion:reduce){
+ .intro{display:none}
+ .jg-carta,.jg-caja,.ru-dock,.vitrina-lista a:before,.v-titulo{transition:none!important;animation:none!important}
+}

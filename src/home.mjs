@@ -1,5 +1,6 @@
-import {ico,photo,link,video,eyebrow,related} from './ui.mjs'
-const burst = `<svg class="ab-burst" viewBox="0 0 150 150" aria-hidden="true">${Array.from({length:24},(_,i)=>`<path d="M71 2h8l-1.5 53h-5z" transform="rotate(${15*i} 75 75)"/>`).join('')}</svg>`
+import {ico,photo,link,eyebrow,related} from './ui.mjs'
+import {atlas,prensa,trayectoria,taller,testimonios} from './evidencia.mjs'
+import {academia} from './academia.mjs'
 export const stories = [
  ['mentorias','Quiero aprender a automatizar','Mentorías personalizadas','equipo','Conversación de mentoría en la UEES'],
  ['capacitacion','Quiero capacitar a mi equipo','Talleres y educación continua','expoplaza','Capacitación de IA en Expoplaza'],
@@ -7,35 +8,48 @@ export const stories = [
  ['asesoria','Necesito elegir un proyecto','Asesoría estratégica','conferencia','Presentación del informe GEM en la ESPOL']
 ]
 export const servicesList=`<div class="ab-list">${stories.map(([slug,need,name,img,alt],i)=>`<a href="/servicios/${slug}"><span class="ab-ordinal">0${i+1}</span>${photo(img,alt)}<div><h3>${need}</h3><span>${name}</span></div><span class="round-icon">${ico('go',24)}</span></a>`).join('')}</div>`
-const quotes=`<section class="ab-wrap ab-quote"><div class="ab-person"><img src="/media/jose.webp" alt="" loading="lazy"><div><b>José</b><span>Participante de mentorías</span></div></div><div><blockquote>“El profesor nos daba un problema de compañías reales y nosotros utilizamos IA para resolverlo.”</blockquote><a class="text-link" href="/media/jose.mp4" data-video="jose">${ico('play',15)} Escuchar el testimonio <span>0:11</span></a></div>${video('jose')}</section>`
-export const home={
- path:'/',title:'Andrés Barriga | Aprende a automatizar con IA en Ecuador',
- description:'Aprende a automatizar tareas con Andrés Barriga. Prueba un reto de IA, estima horas recuperadas y explora cursos, mentorías y capacitación empresarial en Ecuador.',
- body:`<section class="ab-wrap home-hero" aria-labelledby="ab-title">
- <div class="hero-copy">
- ${eyebrow('Inteligencia artificial aplicada')}
- <h1 id="ab-title">¿Qué quieres<br>lograr <em>con IA?</em></h1>
- <p>Soy <strong>Andrés Barriga.</strong> Te enseño a automatizar tareas y medir el tiempo que recuperas, por tu cuenta o con tu equipo.</p>
- <div class="path-links">
- <a href="/reto?ruta=aprender" data-preview="aprender"><span class="route-icon">${ico('book',26)}</span><span><b>Quiero aprender</b><small>Crea una solución paso a paso</small></span>${ico('arrow',24)}</a>
- <a href="/reto?ruta=equipo" data-preview="equipo"><span class="route-icon">${ico('team',25)}</span><span><b>Dirijo un equipo</b><small>Calcula el impacto en tu empresa</small></span>${ico('arrow',24)}</a>
+const tareas=[
+ ['Resumir las notas de la reunión del lunes en una lista de tareas','ia','La IA extrae los acuerdos. Tú verificas responsables y fechas.'],
+ ['Marcar las facturas repetidas en una hoja de 2.000 filas','formula','CONTAR.SI permite marcar los códigos que aparecen más de una vez.'],
+ ['Decidir a qué proveedor se le paga primero','persona','Hay criterio y relaciones en juego: la decisión es tuya.'],
+ ['Redactar el borrador del informe semanal','ia','La IA escribe el primer borrador; las cifras las pone tu hoja.'],
+ ['Calcular el avance de cada proyecto según sus tareas','formula','La hoja calcula qué porcentaje de tareas está completo.'],
+ ['Aprobar el presupuesto del piloto','persona','La IA puede preparar el análisis, pero aprobar le toca a alguien con responsabilidad.'],
+ ['Clasificar 300 solicitudes de clientes por tema','ia','Con una buena instrucción, la IA clasifica en minutos y tú revisas una muestra.'],
+ ['Sumar las horas recuperadas de cada mes','formula','Una suma en la hoja: exacta y fácil de auditar.']
+]
+const quien={ia:'La IA',formula:'Una fórmula',persona:'Una persona'}
+const juego=`<section class="juego" data-juego aria-labelledby="juego-t">
+ <div class="ab-wrap juego-grid">
+ <div class="juego-head"><h2 id="juego-t" data-split>¿Quién hace esta tarea?</h2>
+ <p>Clasifica ocho tareas de oficina. Al terminar, elige un minicurso para practicar.</p>
+ <p class="juego-premio"><b>+30 XP</b> en tu ruta AI Champion.</p><div class="ab-inline"><a class="text-link" href="#catalogo">Ir a los cursos ${ico("down",18)}</a><button type="button" class="open-route" hidden data-abrir-ruta>Mi ruta</button></div><a class="text-link" href="/reto?ruta=aprender">Más retos ${ico("arrow",18)}</a></div>
+ <div class="juego-mesa" data-mesa>
+ <ol class="juego-lista">${tareas.map(([t,r,por])=>`<li data-r="${r}" data-por="${por}"><b>${t}</b><span>${quien[r]}. ${por}</span></li>`).join('')}</ol>
+ </div></div>
+</section>`
+
+const temas={reuniones:['Reuniones','equipo'],excel:['Excel','taller'],proyectos:['Apps Script','mentores']}
+const cursosVitrina=academia.filter(c=>c.type==='Course').map(c=>{
+ const id=c.path.split('/').pop(), [tema,img]=temas[id]||['IA','taller']
+ return [id,tema,c.courseName,img]
+})
+const vitrina=`<section class="vitrina" id="catalogo" aria-labelledby="vitrina-t">
+ <div class="ab-wrap">
+ <div class="vitrina-head"><h2 id="vitrina-t" data-split>Minicursos de IA</h2>
+ <p>Elige una tarea y prueba una lección de 15 minutos gratis. Tu avance queda en este navegador.</p></div>
+ <ul class="vitrina-lista">${cursosVitrina.map(([id,tema,titulo,img],i)=>`<li><a href="/cursos/${id}" data-hover-img="/media/${img}-sm.webp" data-cursor="Ver curso">
+ <span class="v-n">${i+1}</span><span class="v-tema">${tema}</span><span class="v-titulo">${titulo}</span>
+ <span class="v-avance" data-avance="${id}"><span class="v-barra"><i></i></span><small>Gratis: prueba la primera lección</small></span>${ico('arrow',26)}</a></li>`).join('')}</ul>
+ <div class="vitrina-pie"><a class="pill ink" href="/cursos" data-magnet=".25" data-vitrina-cta><span>Ver el catálogo</span> ${ico('arrow',19)}</a><p data-vitrina-nota>Propuesta piloto de acceso por un mes.</p></div>
  </div>
- <div class="hero-minor">${link('/casos/eureka','Ver resultados','text-link','go')}<span>${ico('clock',16)} Retos de 3 min · Gratis</span></div></div>
- <div class="hero-visual">
- <div class="hero-photo">${photo('retrato','Andrés Barriga, docente y consultor de IA en Ecuador','portrait-main',true)}
- ${photo('equipo','','preview-aprender')}${photo('eureka','','preview-equipo')}
- <a href="/media/andres.mp4" class="ab-play" data-video="andres"><span>${ico('play',21)}</span><div>Conoce a Andrés<small>Reproducir · 0:08</small></div></a>
- </div>${burst}
- </div>${video('andres')}</section>
- <section class="ab-stats" aria-labelledby="case-title"><div class="ab-wrap stats-inner"><div><div class="case-tag">Caso real · UEES</div><h2 id="case-title">Quick Wins <em>Eureka</em></h2></div>
- <div><strong>8</strong><span>Proyectos piloto</span></div><div><strong>6</strong><span>Soluciones completadas</span></div><div><strong>1.525 <small>h/año</small></strong><span>Tiempo liberado estimado</span></div>
- <a href="/casos/eureka" class="round-icon" aria-label="Explorar los resultados de Eureka">${ico('go',27)}</a></div></section>
- <section class="ab-wrap ab-directory"><div>${eyebrow('Servicios en Ecuador')}<h2>Tu punto<br>de <em>partida.</em></h2><p>Elige la tarea o la decisión que tienes pendiente. Hay una forma de practicarla con IA.</p>${link('/servicios','Comparar servicios','text-link','go')}</div>${servicesList}</section>
- <section class="ab-practice"><div class="ab-wrap split-cta">${photo('taller','Andrés durante el taller de creación de asistentes de IA en la UEES')}<div>${eyebrow('Minicursos · 15 minutos')}<h2>De la clase<br>a <em>tu trabajo.</em></h2><p>Convierte notas en tareas, revisa duplicados en Excel o aprende a crear un tablero con Apps Script.</p><div class="ab-inline">${link('/cursos','Explorar cursos','pill lime')}${link('/webinar','Webinar gratuito','text-link','go')}</div></div></div></section>
- ${quotes}
- <section class="ab-wrap ab-tools"><div>${eyebrow('Guías prácticas')}<h2>Aprende <em>haciendo.</em></h2></div>
- <div class="tool-row"><a href="/guias/automatizar-procesos">${ico('file',32)}<h3>¿Cómo creo un sistema para automatizar pedidos?</h3><span>Del correo a una hoja de cálculo ${ico('go')}</span></a>
- <a href="/guias/calcular-retorno">${ico('growth',32)}<h3>¿En cuánto tiempo recuperaría la inversión?</h3><span>Compara dos escenarios ${ico('go')}</span></a></div></section>`
+</section>`
+const intro=`<div class="intro" aria-hidden="true"><canvas></canvas><p class="intro-nombre">Andrés Barriga</p><p class="intro-cuenta"><span>0</span></p></div>`
+
+export const home={
+ path:'/',title:'Andrés Barriga | Consultoría y formación en IA en Ecuador',
+ description:'Andrés Barriga enseña a automatizar tareas con IA en Ecuador. Casos de Eureka UEES, BioMar y La Chilenita, testimonios, asesorías y minicursos prácticos.',
+ body:`${intro}${atlas}${prensa}${trayectoria}${taller}${testimonios}${juego}${vitrina}`
 }
 export const services={
  path:'/servicios', title:'Servicios de IA en Ecuador | Andrés Barriga', description:'Compara mentorías individuales, capacitación para equipos, asesoría estratégica y aceleración de la adopción de IA con Andrés Barriga.',

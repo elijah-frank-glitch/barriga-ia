@@ -83,7 +83,7 @@ export const casos = {
     tarea: 'Preparar informes',
     unidad: 'informes',
     antes: 60, despues: 20, frecuencia: 30,
-    problema: 'Tu equipo prepara cada informe a mano. Quieres comprobar si un borrador generado con IA reduce el trabajo de revisión.',
+    problema: 'Tu equipo prepara cada informe a mano. Quieres comprobar si un borrador generado con IA reduce el tiempo total de preparación y revisión.',
     pasos: [
       ['¿Qué medirías para decidir si amplías la prueba?',
         ['La cantidad de instrucciones que envía el equipo.', 'El número de borradores que genera la IA.', 'Los minutos y las correcciones por informe antes y después.'], 2,
@@ -288,8 +288,8 @@ function muestra(key, caso, nivel) {
       <div class="rt-hoja">${papel}</div>
     </div>
     <div class="rt-score">
-      <progress aria-label="Avance de la práctica" max="30" value="${nivel * 10}"></progress>
-      <span>${nivel * 10} / 30 puntos</span>
+      <progress aria-label="Avance de la práctica" max="3" value="${nivel}"></progress>
+      <span>Paso ${nivel} de 3</span>
     </div>
   </div>`
 }
@@ -297,7 +297,7 @@ function muestra(key, caso, nivel) {
 function ejercicio(key, caso, nivel) {
   const [pregunta, opciones] = caso.pasos[nivel - 1]
   return `<div class="rt-eleccion">
-    <p class="rt-fase">${icono('bien')} ${nivel === 1 ? 'Objetivo elegido' : 'Primera decisión correcta'} · +10 puntos</p>
+    <p class="rt-fase">${icono('bien')} ${nivel === 1 ? 'Paso 1 · Elige la mejor instrucción' : 'Primera decisión correcta · +15 XP'}</p>
     <h2 id="rt-pregunta">${pregunta}</h2>
     ${nivel === 2 ? `<p>${caso.acierto}</p>` : key === 'excel' ? `<p>${caso.problema}</p>` : ''}
     <div class="rt-opciones" role="group" aria-labelledby="rt-pregunta">
@@ -311,7 +311,7 @@ function final(caso, conPista) {
   const gerente = caso.ruta === 'equipo'
   const [sugerencia, destino] = conPista ? caso.repaso : caso.recomendacion
   return `<div class="rt-eleccion rt-fin">
-    <p class="rt-fase">${icono('bien')} Resultado validado · +10 puntos</p>
+    <p class="rt-fase">${icono('bien')} Resultado validado · +25 XP</p>
     <h2 id="rt-pregunta">${gerente ? 'Tu piloto está listo' : 'Listo para usar'}</h2>
     <p>${gerente ? datos(caso) : caso.hallazgo}</p>
     ${gerente ? '<p>Tu ficha incluye los supuestos del simulador. <a class="rt-link" href="#simulador">Ajustar mis cifras</a></p>' : '<p>' + caso.detalle + '</p>'}
@@ -381,10 +381,14 @@ function activar(root) {
   const cambio = $('.rt-switch')
   const selector = $('#rt-caso')
   const panel = $('[data-juego]')
-  const simulador = $('#simulador')
+  // Sin JavaScript, el enlace abre la fórmula explicada en la guía.
+  const simulador = $('[data-simulador]')
+  $('#simulador').removeAttribute('id')
+  simulador.id = 'simulador'
   const camposSim = [...root.querySelectorAll('[data-campo]')]
   const avances = new Map()
   const pistas = new Set()
+  const escenarios = new Map() // Cifras solo en memoria mientras se cambia de práctica.
   const anterior = progreso()
   if (anterior) avances.set(anterior.key, anterior.nivel)
   let key, nivel, calculo
@@ -417,8 +421,7 @@ function activar(root) {
     for (const msg of root.querySelectorAll('[data-estado]')) msg.replaceChildren()
   }
 
-  function restablecer() {
-    const base = iniciales(casos[key])
+  function cargarCifras(base) {
     for (const input of camposSim) input.value = base[input.dataset.campo]
     recalcular()
   }
@@ -450,24 +453,24 @@ function activar(root) {
       const guardado = progreso()
       const volver = $('.rt-retomar')
       volver.hidden = !guardado
-      if (guardado) volver.innerHTML = `<a class="rt-link" data-elegir="${guardado.key}" href="${enlace(guardado.key)}">Retomar ${casos[guardado.key].nombre} · ${guardado.nivel * 10}/30${flecha}</a>`
+      if (guardado) volver.innerHTML = `<a class="rt-link" data-elegir="${guardado.key}" href="${enlace(guardado.key)}">Retomar ${casos[guardado.key].nombre} · paso ${guardado.nivel} de 3${flecha}</a>`
       return
     }
     nivel = avances.get(key) || 1
     selector.value = key
-    pintar('elegir', enfocar)
     if (!simulador.hidden) {
       $('[data-hipotesis]').textContent = 'Ejemplo de ' + casos[key].nombre + '. ' + datos(casos[key])
       $('[data-consulta]').href = casos[key].href.replace('&amp;', '&')
-      restablecer()
+      cargarCifras(escenarios.get(key) || iniciales(casos[key]))
       if (location.hash === '#simulador') requestAnimationFrame(() => {
         $('#titulo-simulador').focus({ preventScroll: true })
         simulador.scrollIntoView({ block: 'start', behavior: 'instant' })
       })
     }
+    pintar('elegir', enfocar)
   }
 
-  function cambiar(siguiente) {
+  function cambiar(siguiente, enfocar = true) {
     if (!esCaso(siguiente)) return
     const url = new URL(location.href)
     const nueva = new URL(enlace(siguiente), url)
@@ -476,7 +479,7 @@ function activar(root) {
     for (const [k, v] of nueva.searchParams) url.searchParams.set(k, v)
     url.hash = ''
     history.pushState(null, '', url)
-    abrir(true)
+    abrir(enfocar)
   }
 
   function responder(btn) {
@@ -495,6 +498,7 @@ function activar(root) {
   async function copiar(btn) {
     const tipo = btn.dataset.copiar
     const estado = btn.closest('.rt-balance, .rt-fin, .rt-ejercicio-resuelto').querySelector('[data-estado]')
+    for (const msg of root.querySelectorAll('[data-estado]')) msg.replaceChildren()
     const texto = tipo === 'estimacion' ? informe(calculo) : tipo === 'tabla'
       ? casos[key].tabla.map(fila => fila.join('\t')).join('\n')
       : salida(casos[key], calculo)
@@ -528,10 +532,17 @@ function activar(root) {
     else if (btn.hasAttribute('data-descarga')) {
       descarga(salida(casos[key], calculo), key)
       avisar('descargar')
-    } else if (btn.hasAttribute('data-reset')) restablecer()
+    } else if (btn.hasAttribute('data-reset')) {
+      escenarios.delete(key)
+      cargarCifras(iniciales(casos[key]))
+    }
   })
-  selector.addEventListener('change', () => cambiar(selector.value))
-  for (const input of camposSim) input.addEventListener('input', recalcular)
+  // Mantener el foco mientras se recorre la lista con las flechas del teclado.
+  selector.addEventListener('change', () => cambiar(selector.value, false))
+  for (const input of camposSim) input.addEventListener('input', () => {
+    escenarios.set(key, Object.fromEntries(camposSim.map(field => [field.dataset.campo, field.value])))
+    recalcular()
+  })
   window.addEventListener('popstate', () => {
     // Ir al ancla del simulador dentro del caso actual no debe borrar los cambios.
     if (leerRuta(new URL(location.href)) !== key) abrir()

@@ -61,3 +61,28 @@ test('El recurso de pedidos y el caso son accesibles a lectores de HTML',()=>{
  assert.match(map.get('/casos/eureka'),/1\.525.+3\.905/s)
  assert.match(map.get('/'),/Andrés Barriga.+automatizar/s)
 })
+test('La portada muestra evidencia antes del juego y el catálogo hereda las fichas',()=>{
+ const html=map.get('/')
+ const order=['class="atlas"','id="prensa"','id="trayectoria"','id="casos"','id="testimonio"','data-juego','id="catalogo"'].map(tag=>html.indexOf(tag))
+ assert.ok(order.every((n,i)=>n>=0 && (!i||n>order[i-1])))
+ const page=path=>JSON.parse(map.get(path).match(/application\/ld\+json">(.+?)<\/script>/)[1])['@graph'].find(n=>n['@id']===site+path+'#pagina')
+ assert.equal(page('/').citation.length,5)
+ assert.equal(page('/').mentions.length,4)
+ const catalog=page('/cursos').mainEntity.itemListElement
+ assert.equal(catalog.length,3)
+ for (const course of catalog){
+   const path=new URL(course.url).pathname
+   const ficha=page(path).mainEntity
+   assert.equal(ficha.name,course.name)
+   assert.ok(html.includes('href="'+path+'"'))
+   assert.ok(page('/').hasPart.some(c=>c['@id']===ficha['@id']))
+ }
+ const casos=page('/casos/empresas').mainEntity.itemListElement
+ assert.equal(casos.length,6)
+ for(const {item} of casos) {
+   assert.ok(map.get('/casos/empresas').includes('id="'+new URL(item.url).hash.slice(1)+'"'))
+   assert.ok(read('llms.txt').includes(item.url))
+ }
+ assert.ok(!read('llms.txt').includes('\\n'))
+ assert.equal([...html.matchAll(/<track kind="captions"/g)].length,4)
+})

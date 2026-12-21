@@ -11,7 +11,7 @@ const media={
  '/guias/automatizar-procesos':['biomar','Sesión de consultoría en BioMar'],
  '/guias/calcular-retorno':['eureka','Presentación del programa de aceleración en Eureka']
 }
-const quiz=`<section class="ab-quiz" aria-labelledby="quiz-q">${eyebrow('Reto de evidencia · 10/30 puntos')}
+const quiz=`<section class="ab-quiz" id="evidencia" aria-labelledby="quiz-q">${eyebrow('Reto de evidencia · +30 XP al terminar')}
 <h2 id="quiz-q">¿Qué cifra presentarías como resultado del piloto?</h2><div class="bar-row"><strong>1.525 h/año</strong><span>Estimación según mediciones</span></div><div class="bar-chart"><div></div></div>
 <div class="bar-row"><strong>3.905 h/año</strong><span>Potencial de expansión</span></div><div class="bar-chart future"><div></div></div>
 <div class="quiz-options"><button type="button" class="pill outline">3.905 horas</button><button class="pill outline" type="button">1.525 horas</button></div>
@@ -22,7 +22,7 @@ export const editorial = articulos.map(a=>{
  const {path,steps,example,questions,related:urls}=a
  const isCase=path==='/casos/eureka',profile=path==='/andres-barriga'
  const sources=referencias[path]||[]
- return {...a,img:media[path][0],body:`<article class="ab-story">
+ return {...a,img:media[path][0],body:`<article class="ab-story" ${profile?'id="perfil"':''}>
  <header class="ab-wrap ab-lead"><div>${eyebrow(a.kicker)}<h1>${a.heading}</h1><p>${a.intro}</p>${link(a.cta.href,a.cta.label,'pill ink')}</div>
  <div class="ab-story-img">${photo(...media[path],'',true)}</div></header>
  <div class="ab-over"><section class="ab-wrap ab-numbers"><h2>${isCase?'Qué ocurrió en el piloto':profile?'Trayectoria':'Cómo llevarlo a la práctica'}</h2><div>${steps.map((item,i)=>`<section><span class="ab-ordinal">0${i+1}</span><h3>${item.title}</h3><p>${item.text}</p></section>`).join('')}</div></section></div>
@@ -44,7 +44,7 @@ export const contacto = {
  <section id="draft" hidden><h2 tabindex="-1">Revisa tu consulta</h2><p id="draft-text"></p><button type="button" class="pill ink" data-copy="#draft-text">Copiar mensaje</button><a href="https://andresbarriga.com/contacto.html" class="text-link" target="_blank" rel="noopener noreferrer">Abrir formulario oficial ${ico('go',17)}</a><button id="edit" type="button">Editar mensaje</button></section></div></div>`
 }
 export const privacy={path:'/privacidad',title:'Privacidad y datos | Andrés Barriga',description:'Datos de la experiencia de prueba y controles del navegador.',body:`<article class="ab-wrap ab-privacy">${eyebrow('Prototipo · Hackathon Mentorías')}<h1>Privacidad y datos</h1>
-<h2>Lo que ocurre en tu navegador</h2><p>Los ejercicios usan ejemplos ficticios. El simulador calcula los resultados en tu dispositivo. El avance del reto puede conservarse en el almacenamiento de la sesión de esta pestaña. Puedes borrarlo aquí o cerrar la pestaña. Los archivos que descargues y el texto que copies quedan bajo tu control.</p><button id="clear-data" type="button" class="pill outline">Borrar avance local</button><p id="cleared" role="status"></p>
+<h2>Lo que ocurre en tu navegador</h2><p>Los ejercicios usan ejemplos ficticios. El simulador calcula los resultados en tu dispositivo. El paso del reto en curso se conserva en la sesión de esta pestaña. Los puntos y niveles de la Ruta AI Champion se guardan en el almacenamiento local de este navegador para que puedas continuar otro día; no salen de tu dispositivo ni se asocian a una cuenta. Puedes borrar todo con este botón. Los archivos que descargues y el texto que copies quedan bajo tu control.</p><button id="clear-data" type="button" class="pill outline">Borrar avance local</button><p id="cleared" role="status"></p>
 <h2>Consultas y ofertas</h2><p>El formulario prepara un borrador local. El sitio de demostración no procesa pagos, inscripciones ni envíos de correo. Si abres el sitio oficial para enviar el mensaje, se aplican allí sus condiciones. Evita incluir información sensible.</p>
 <h2>Alojamiento</h2><p>Vercel sirve las páginas y puede procesar información técnica de las solicitudes, como la dirección IP y la ruta. Esta demo no instala publicidad, analítica comercial ni grabaciones de sesión. Las tipografías y los videos se sirven desde el mismo sitio.</p>
 ${link('https://vercel.com/legal/privacy-policy','Privacidad de Vercel','text-link','go')} ${link('/contacto?motivo=privacidad','Consultar sobre mis datos','text-link','go')}</article>`}

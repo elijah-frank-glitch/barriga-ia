@@ -13,26 +13,26 @@ export const brand=`<a class="brand" href="/" aria-label="Andrés Barriga · Ini
 export const link=(href,label,style='text-link',icon='arrow')=>`<a class="${style}" href="${esc(href)}">${esc(label)} ${ico(icon,19)}</a>`
 export const photo=(name,alt,extra='',priority=false)=>`<img class="${extra}" src="/media/${name}.webp" srcset="/media/${name}-sm.webp 610w, /media/${name}.webp 1254w" sizes="(max-width:760px) 94vw, 540px" alt="${esc(alt)}" ${priority?'fetchpriority="high"':'loading="lazy"'} decoding="async">`
 export const video=(key='andres')=>{
-  const andres=key==='andres'
+  const labels={andres:'Andrés Barriga · El objetivo de la mentoría',jose:'José · Automatización con macros',anthony:'Anthony · Carga de notas',jinkun:'Jinkun · Resolver problemas con IA'}
   return `<dialog class="ab-modal" id="video-${key}" aria-labelledby="caption-${key}"><button class="ab-close" aria-label="Cerrar video" type="button">${ico('close')}</button>
   <video controls playsinline preload="none" poster="/media/${key}.webp" aria-labelledby="caption-${key}"><source src="/media/${key}.mp4" type="video/mp4"><track kind="captions" srclang="es" label="Español" src="/media/${key}.vtt" default></video>
-  <div id="caption-${key}">${andres?'Andrés Barriga · El objetivo de la mentoría':'José · Automatización con macros'}</div></dialog>`
+  <div id="caption-${key}">${labels[key]}</div></dialog>`
 }
-export const navItems=[['/servicios','Servicios'],['/cursos','Cursos'],['/casos/eureka','Resultados'],['/webinar','Webinar'],['/andres-barriga','Sobre mí']]
+export const navItems=[['/servicios','Servicios'],['/cursos','Cursos'],['/#casos','Casos'],['/#testimonio','Testimonios'],['/andres-barriga','Sobre mí']]
 export const nombre={
-  '/':'Inicio','/reto':'Reto práctico','/cursos':'Minicursos','/cursos/reuniones':'De reunión a plan de acción','/cursos/excel':'Duplicados en Excel','/cursos/proyectos':'Proyectos con Apps Script','/webinar':'Webinar gratuito','/andres-barriga':'Sobre Andrés','/casos/eureka':'Caso Eureka','/servicios':'Servicios','/servicios/asesoria':'Asesoría estratégica','/servicios/aceleracion':'Aceleración por áreas','/servicios/mentorias':'Mentorías de IA','/servicios/capacitacion':'Capacitación empresarial','/ai-champions':'Método AI Champions','/guias/automatizar-procesos':'Automatizar un proceso','/guias/calcular-retorno':'Calcular la recuperación','/privacidad':'Privacidad','/contacto':'Contacto','/404':'Página no encontrada'
+  '/':'Inicio','/reto':'Reto práctico','/cursos':'Minicursos','/cursos/reuniones':'De reunión a plan de acción','/cursos/excel':'Duplicados en Excel','/cursos/proyectos':'Proyectos con Apps Script','/webinar':'Webinar gratuito','/andres-barriga':'Sobre Andrés','/casos/empresas':'Casos de empresas','/casos/eureka':'Caso Eureka','/servicios':'Servicios','/servicios/asesoria':'Asesoría estratégica','/servicios/aceleracion':'Aceleración por áreas','/servicios/mentorias':'Mentorías de IA','/servicios/capacitacion':'Capacitación empresarial','/ai-champions':'Método AI Champions','/guias/automatizar-procesos':'Automatizar un proceso','/guias/calcular-retorno':'Calcular la recuperación','/guias/automatizar-informes':'Automatizar informes con IA','/datos':'Datos verificables','/privacidad':'Privacidad','/contacto':'Contacto','/404':'Página no encontrada'
 }
 export function header(path){
  return `<a href="#principal" class="skip">Ir al contenido</a>
  <header class="ab-top"><div class="ab-wrap ab-bar">
  ${brand}
  <nav aria-label="Principal" id="main-menu">${navItems.map(([url,title])=>`<a href="${url}" ${path===url?'aria-current="page"':path.startsWith(url+'/')?'aria-current="true"':''}>${title}</a>`).join('')}</nav>
- <div class="ab-actions"><a class="ab-progress" href="/reto" hidden></a>${link('/contacto','Hablemos','pill ink','go')}<button class="mobile-menu" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Abrir menú">${ico('menu',25)}${ico('close',25)}</button></div></div></header>`
+ <div class="ab-actions">${link('/contacto','Hablemos','pill ink ab-hablemos','go')}<button class="mobile-menu" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Abrir menú">${ico('menu',25)}${ico('close',25)}</button></div></div></header>`
 }
 export const footer=`<footer class="ab-foot"><div class="ab-wrap">
  <div class="foot-grid"><div>${brand}<p>Formación, mentorías y consultoría de inteligencia artificial aplicada en Ecuador.</p>${link('/contacto','Preparar mi consulta','text-link','go')}</div>
- ${[['Aprende','/reto','/cursos','/webinar','/guias/automatizar-procesos'],['Empresas','/servicios','/ai-champions','/guias/calcular-retorno','/casos/eureka'],['Andrés Barriga','/andres-barriga','/servicios/mentorias','/servicios/asesoria','/contacto']].map(([name,...urls])=>`<div><strong>${name}</strong>${urls.map(url=>`<a href="${url}">${nombre[url]}</a>`).join('')}</div>`).join('')}</div>
- <div class="ab-fine"><span>Prototipo de la Hackathon Mentorías · Ecuador</span><a href="/privacidad">Privacidad y datos</a><a href="https://andresbarriga.com/" rel="external">Sitio oficial ${ico('go',14)}</a></div>
+ ${[['Aprende','/reto','/cursos','/webinar','/guias/automatizar-informes','/guias/automatizar-procesos'],['Empresas','/servicios','/ai-champions','/guias/calcular-retorno','/casos/empresas','/casos/eureka'],['Andrés Barriga','/andres-barriga','/datos','/servicios/mentorias','/contacto']].map(([name,...urls])=>`<div><strong>${name}</strong>${urls.map(url=>`<a href="${url}">${nombre[url]}</a>`).join('')}</div>`).join('')}</div>
+ <div class="ab-fine"><span>Andrés Barriga Gonzaga · Ecuador</span><a href="/privacidad">Privacidad y datos</a><a href="https://andresbarriga.com/" rel="external">Sitio oficial ${ico('go',14)}</a></div>
  </div></footer>`
 export function breadcrumbs(path){
  const parts=path.split('/').filter(Boolean),parent='/'+parts[0]

@@ -127,46 +127,46 @@ function diagram(id) {
   const common = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
   const art = {
     reuniones: `<g transform="translate(30 48) rotate(-10 88 58)">
-      <rect width="186" height="132" rx="12" fill="#fbfaf2" stroke="#173c39" stroke-width="2"/>
+      <rect width="186" height="132" rx="12" fill="#f5efe9" stroke="#1d2b32" stroke-width="2"/>
       <g ${common}><path d="M20 27h48M20 47h140M20 61h112M20 75h127M20 89h85M20 103h111"/></g>
-      <path d="M42 46h61M51 89h50" stroke="#bce958" stroke-width="9" opacity=".76"/>
+      <path d="M42 46h61M51 89h50" stroke="#c09c72" stroke-width="9" opacity=".76"/>
     </g>
     <g class="ac-art-move" transform="translate(147 43) rotate(6 90 65)">
-      <rect width="177" height="127" rx="12" fill="#143e39"/>
+      <rect width="177" height="127" rx="12" fill="#1c2b31"/>
       <rect x="17" y="17" width="64" height="8" rx="4" fill="#fff9ec"/>
-      <g ${common}><path stroke="#a5c0b3" d="M18 35h141M18 60h141M18 85h141"/></g>
-      <g fill="#d8f87d"><circle cx="26" cy="48" r="8"/><circle cx="26" cy="73" r="8"/></g>
+      <g ${common}><path stroke="#beac98" d="M18 35h141M18 60h141M18 85h141"/></g>
+      <g fill="#c6ac8f"><circle cx="26" cy="48" r="8"/><circle cx="26" cy="73" r="8"/></g>
       <g ${common}><path d="m23 48 2 2 4-5m-6 28 2 2 4-5"/></g>
       <circle cx="26" cy="101" r="7" fill="none" stroke="#fff9ec" stroke-width="2"/>
       <path stroke="#fff9ec" stroke-width="4" stroke-linecap="round" d="M45 48h66M45 73h43M45 101h56"/>
-      <g fill="#a5c0b3"><circle cx="149" cy="48" r="6"/><circle cx="149" cy="73" r="6"/></g>
+      <g fill="#beac98"><circle cx="149" cy="48" r="6"/><circle cx="149" cy="73" r="6"/></g>
     </g>`,
     excel: `<g transform="translate(50 35) rotate(-4 118 76)">
-      <rect width="238" height="150" rx="10" fill="#fcf7ea" stroke="#15383b" stroke-width="2"/>
-      <path d="M1 28V10Q1 1 10 1h218q9 0 9 9v18Z" fill="#15383b"/>
-      <path stroke="#a5b7af" stroke-width="1.2" d="M1 58H237M1 88H237M1 118H237M28 28v121M98 28v121M168 28v121"/>
-      <g fill="#9bb0a7">
+      <rect width="238" height="150" rx="10" fill="#fcf7ea" stroke="#0a0908" stroke-width="2"/>
+      <path d="M1 28V10Q1 1 10 1h218q9 0 9 9v18Z" fill="#0a0908"/>
+      <path stroke="#b7a796" stroke-width="1.2" d="M1 58H237M1 88H237M1 118H237M28 28v121M98 28v121M168 28v121"/>
+      <g fill="#b09f8b">
         ${[42,73,103,133].map((y,i)=>`<rect x="10" y="${y-3}" width="9" height="6" rx="3"/><rect x="110" y="${y-3}" width="${[32,43,32,28][i]}" height="6" rx="2"/><rect x="180" y="${y-3}" width="38" height="6" rx="2"/>`).join('')}
       </g>
-      <g font-size="15" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#15383b">
+      <g font-size="15" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#0a0908">
         <text x="63" y="78">B23</text><text x="63" y="138">C08</text>
-        ${[43,103].map(y=>`<rect x="28" y="${y-15}" width="70" height="30" rx="4" fill="#d8f87d" stroke="#006754" stroke-width="2"/><text x="63" y="${y+5}">A17</text>`).join('')}
+        ${[43,103].map(y=>`<rect x="28" y="${y-15}" width="70" height="30" rx="4" fill="#c6ac8f" stroke="#2f4752" stroke-width="2"/><text x="63" y="${y+5}">A17</text>`).join('')}
       </g>
-      <path d="M97 43h13q12 0 12 12v36q0 12-12 12H97" stroke="#006754" stroke-width="2.25" fill="none"/>
+      <path d="M97 43h13q12 0 12 12v36q0 12-12 12H97" stroke="#2f4752" stroke-width="2.25" fill="none"/>
     </g>
-    <g class="ac-art-move" transform="translate(237 106) rotate(-7)"><path d="M0 0l23 69 13-28 31-6z" fill="#d8f87d" stroke="#15383b" stroke-width="3" stroke-linejoin="round"/></g>`,
+    <g class="ac-art-move" transform="translate(237 106) rotate(-7)"><path d="M0 0l23 69 13-28 31-6z" fill="#c6ac8f" stroke="#0a0908" stroke-width="3" stroke-linejoin="round"/></g>`,
     proyectos: `<g transform="translate(39 38) rotate(4 130 73)">
-      <rect width="255" height="142" rx="12" fill="#faf6ed" stroke="#15383b" stroke-width="2"/>
-      <path d="M18 21h70" stroke="#15383b" stroke-linecap="round" stroke-width="6"/>
-      <g fill="#81ab99"><circle cx="215" cy="21" r="4"/><circle cx="226" cy="21" r="4"/><circle cx="237" cy="21" r="4"/></g>
-      <path stroke="#c8d8cc" d="M1 38h253M1 71h253M1 104h253M64 38v103M119 38v103M174 38v103M229 38v103"/>
-      <g fill="#006754"><rect x="19" y="49" width="87" height="11" rx="5"/><rect x="75" y="82" width="94" height="11" rx="5"/></g>
+      <rect width="255" height="142" rx="12" fill="#faf6ed" stroke="#0a0908" stroke-width="2"/>
+      <path d="M18 21h70" stroke="#0a0908" stroke-linecap="round" stroke-width="6"/>
+      <g fill="#b19b81"><circle cx="215" cy="21" r="4"/><circle cx="226" cy="21" r="4"/><circle cx="237" cy="21" r="4"/></g>
+      <path stroke="#d4c9bc" d="M1 38h253M1 71h253M1 104h253M64 38v103M119 38v103M174 38v103M229 38v103"/>
+      <g fill="#2f4752"><rect x="19" y="49" width="87" height="11" rx="5"/><rect x="75" y="82" width="94" height="11" rx="5"/></g>
       <rect x="105" y="116" width="116" height="11" rx="5" fill="#bcaaec"/>
     </g>
-    <g class="ac-art-move" transform="translate(266 78)"><circle r="52" fill="#15383b"/>
-      <circle r="40" stroke="#446568" fill="none" stroke-width="7"/>
-      <path d="M0-40A40 40 0 1 1 0 40" fill="none" stroke="#d8f87d" stroke-linecap="round" stroke-width="7"/>
-      <text x="0" y="7" font-size="20" font-weight="bold" text-anchor="middle" fill="#fff">2/4</text>
+    <g class="ac-art-move" transform="translate(266 78)"><circle r="52" fill="#0a0908"/>
+      <circle r="40" stroke="#3c5a68" fill="none" stroke-width="7"/>
+      <path d="M0-40A40 40 0 1 1 0 40" fill="none" stroke="#c6ac8f" stroke-linecap="round" stroke-width="7"/>
+      <text x="0" y="7" font-size="20" font-weight="bold" text-anchor="middle" fill="#ffffff">2/4</text>
     </g>`,
   }
   return `<div class="ac-art ac-art--${id}" aria-hidden="true"><svg viewBox="0 0 360 220" width="360" height="220">${art[id]}</svg></div>`
@@ -195,7 +195,7 @@ function offer(id) {
     <div class="ac-plans">
       <div class="ac-plan-list">
         <a href="/contacto?motivo=curso&amp;tema=${id}&amp;acceso=individual" data-plan="individual"><b>Un minicurso</b><span>Una tarea específica</span></a>
-        <a href="/contacto?motivo=curso&amp;acceso=catalogo" data-plan="catalogo"><b>Todo el catálogo</b><span>Precio conjunto preferente</span></a>
+        <a href="/contacto?motivo=curso&amp;acceso=catalogo" data-plan="catalogo"><b>Todo el catálogo</b><span>Los 3 minicursos · precio conjunto</span></a>
       </div>
       <div data-choices hidden>
         <label for="ac-select">Minicurso elegido</label>
@@ -230,6 +230,21 @@ function catalog() {
       </div>
       <p hidden class="ac-preselect" data-topic></p>
       <div class="ac-cards">${lessons.map(card).join('')}</div>
+      <section class="ru-cursos" data-ruta-cursos aria-labelledby="ru-cursos-t">
+        <div>
+          <p class="ac-eye">Tu ruta AI Champion</p>
+          <h2 id="ru-cursos-t">Practica gratis, <em>desbloquea material.</em></h2>
+          <p data-cursos-txt>Cada reto o lección suma experiencia y desbloquea material de la clase. Al llegar a AI Champion obtienes tu pase al catálogo.</p>
+          <ul class="ru-temas" data-temas aria-label="Temas practicados"><li>Reuniones</li><li>Excel</li><li>Apps Script</li></ul>
+        </div>
+        <ul class="ru-premios" data-premios aria-label="Recompensas de la ruta">
+          <li><div><b>Kit de 5 instrucciones</b><small>Priorizar · 30 XP</small></div></li>
+          <li><div><b>Ficha de piloto</b><small>Diseñar · 70 XP</small></div></li>
+          <li><div><b>Fórmulas y Apps Script</b><small>Construir · 120 XP</small></div></li>
+          <li><div><b>Checklist AI Champion</b><small>Medir · 180 XP</small></div></li>
+          <li><div><b>Pase AI Champion</b><small>AI Champion · 250 XP</small></div></li>
+        </ul>
+      </section>
       <div class="ac-navline"><p>¿Buscas otra forma de aprender?</p>${link('/webinar','Ver webinar gratuito')}${link('/guias/automatizar-procesos','Guía de automatización')}</div>
       ${offer('reuniones')}
     </div>

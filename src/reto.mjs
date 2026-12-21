@@ -12,7 +12,7 @@ function elegir(ruta, titulo, texto) {
 }
 
 function simulador() {
-  return `<section class="rt-sim" id="simulador" aria-labelledby="titulo-simulador" hidden>
+  return `<section class="rt-sim" data-simulador aria-labelledby="titulo-simulador" hidden>
     <div class="rt-sim-head">
       <p class="rt-meta">Simulador de recuperación de inversión</p>
       <h2 id="titulo-simulador" tabindex="-1">¿En cuánto tiempo se <em>recupera?</em></h2>
@@ -97,8 +97,7 @@ export function reto() {
       </div>
       <div id="rt-tablero" data-juego tabindex="-1" hidden></div>
       <div class="rt-atajos">
-        <a class="rt-link" href="/casos/eureka">Ver resultados de Eureka${flecha}</a>
-        <a class="rt-link" href="/webinar">Explorar el webinar gratuito${flecha}</a>
+        <button class="rt-link" type="button" data-abrir-ruta>Ver mi ruta AI Champion${flecha}</button>
         <a class="rt-link" data-ir-sim href="/reto?ruta=equipo#simulador">Calcular el plazo de recuperación${flecha}</a>
       </div>
       ${simulador()}
@@ -112,7 +111,7 @@ export function reto() {
           ${Object.entries(casos).map(([key, caso]) => resuelto(key, caso)).join('')}
           <details>
             <summary>¿Cómo se calcula el plazo de recuperación de una capacitación en IA?</summary>
-            <div>
+            <div id="simulador">
               <p>Multiplica las horas liberadas al mes por el valor de una hora y la fracción de tiempo que realmente podrás aprovechar. Resta los costos mensuales adicionales. Divide la inversión inicial entre ese beneficio mensual neto.</p>
               <p>Por ejemplo, 20 horas a USD 20 con un uso del 75 % y sin costos extra representan USD 300 de capacidad al mes. Una inversión de USD 900 equivale a tres meses en ese escenario. Si el beneficio es cero o negativo, el modelo no permite recuperar una inversión positiva.</p>
               <a class="rt-link" href="/servicios/aceleracion">Conocer la aceleración por áreas${flecha}</a>

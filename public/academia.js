@@ -1,5 +1,7 @@
 // Everything here enhances content already present in the public HTML.
-// No purchase, authentication, personal data, network requests or persistence.
+// No purchase, authentication, personal data or network requests. Progress events go to ruta.js.
+const logro = detail => document.dispatchEvent(new CustomEvent('ab:logro', { detail }))
+const leccion = () => document.querySelector('.ac-preview')?.dataset.lesson
 function setupClip(clip) {
   const video = clip.querySelector('video')
   const button = clip.querySelector('[data-clip]')
@@ -56,6 +58,7 @@ function setupPreview(preview) {
     prev.disabled = index === 0
     next.hidden = index === stages.length - 1
     finish.hidden = !next.hidden
+    if (!finish.hidden) logro({ id: 'leccion:' + preview.dataset.lesson + ':pasos', xp: 10, texto: 'Recorriste la lección', origen: counter, tema: preview.dataset.lesson, ruta: 'aprender' })
     counter.textContent = 'Paso ' + (index + 1) + ' de ' + stages.length
     if (focused === next && next.hidden) finish.focus({preventScroll:true})
     if (focused === prev && prev.disabled) next.focus({preventScroll:true})
@@ -75,6 +78,7 @@ function setupQuiz(quiz) {
       const hit = i === Number(quiz.dataset.answer)
       buttons.forEach(el => el.setAttribute('aria-pressed', String(button === el)))
       quiz.classList.toggle('is-correct', hit)
+      if (hit) logro({ id: 'leccion:' + leccion() + ':quiz', xp: 25, texto: 'Práctica de la lección resuelta', origen: button, tema: leccion(), ruta: 'aprender' })
       feedback.textContent = box.querySelector(hit ? '[data-correct]' : '[data-hint]').textContent
       box.querySelector('details').open = false
     })
@@ -91,6 +95,7 @@ function setupCopy(resource) {
     try {
       await navigator.clipboard.writeText(text.textContent)
       status.textContent = 'Listo. Se copió al portapapeles.'
+      if (leccion()) logro({ id: 'leccion:' + leccion() + ':copiar', xp: 10, texto: 'Te llevaste el material', origen: button })
     } catch {
       const range = document.createRange()
       range.selectNodeContents(text)
@@ -171,7 +176,7 @@ function setupWebinar(lab) {
       return
     }
     feedback.textContent = inputs[0].checked && inputs[2].checked
-      ? 'Acertaste. P12 tiene dos importes distintos. Comprueba el pago antes de corregir el informe.'
+      ? (logro({ id: 'webinar', xp: 15, texto: 'Resolviste el ejercicio del webinar', origen: result.querySelector('button'), tema: 'excel' }), 'Acertaste. P12 tiene dos importes distintos. Comprueba el pago antes de corregir el informe.')
       : 'Fíjate en el código del pedido. Dos pedidos diferentes pueden tener el mismo importe. Inténtalo otra vez.'
   })
 }

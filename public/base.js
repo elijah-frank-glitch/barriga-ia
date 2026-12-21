@@ -7,17 +7,16 @@ const toggle = (on)=>{
  menu.setAttribute('aria-label',on?'Cerrar menú':'Abrir menú')
  nav.classList.toggle('is-open',on)
 }
-menu.addEventListener('click',()=>toggle(menu.getAttribute('aria-expanded')!=='true'))
+menu.addEventListener('click',()=>{
+ const open=menu.getAttribute('aria-expanded')!=='true'
+ toggle(open)
+ if(open) nav.querySelector('a').focus({preventScroll:true})
+})
 document.addEventListener('click',e=>{ if(!menu.contains(e.target)) toggle(false) })
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&nav.classList.contains('is-open')){toggle(false);menu.focus()}
 })
 document.addEventListener('focusin',e=>{if(!menu.contains(e.target)&&!nav.contains(e.target))toggle(false)})
-if (matchMedia('(hover:hover) and (pointer:fine)').matches) for(const el of all('[data-preview]')){
- const hero=find('.home-hero')
- el.addEventListener('mouseenter',()=>{hero.dataset.show=el.dataset.preview})
- el.addEventListener('mouseleave',()=>{delete hero.dataset.show})
-}
 for(const link of all('[data-video]')){
  const dialog=find('#video-'+link.dataset.video)
  const video=find('video',dialog)
@@ -31,23 +30,12 @@ for(const link of all('[data-video]')){
  dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()})
  dialog.addEventListener('close',()=>{video.pause();video.currentTime=0})
 }
-function progress(){
- let d
- try{d=JSON.parse(sessionStorage.getItem('ab:reto'))}catch{}
- const el=find('.ab-progress')
- el.hidden=![10,20,30].includes(d?.puntos)
- if(!el.hidden){
-   el.textContent=d.puntos+'/30'
-   el.setAttribute('aria-label',d.puntos+' de 30 puntos. Volver al reto')
- }
-}
-window.addEventListener('pageshow',progress)
-document.addEventListener('ab:reto',progress)
+const logro=detail=>document.dispatchEvent(new CustomEvent('ab:logro',{detail}))
 find('#clear-data')?.addEventListener('click',()=>{
- try{sessionStorage.removeItem('ab:reto');progress();find('#cleared').textContent='El avance local se ha borrado.'}
+ try{sessionStorage.removeItem('ab:reto');find('#cleared').textContent='El avance local se ha borrado.'}
  catch{find('#cleared').textContent='El almacenamiento no está disponible en este navegador.'}
 })
-for(const el of all('[data-copy]')){
+for(const el of all('.ab-quiz [data-copy], #draft [data-copy]')){
  el.addEventListener('click',async()=>{
  const original=el.textContent
  const node=find(el.dataset.copy)
@@ -72,13 +60,14 @@ if(quiz){
    }
    phase++
    choices.forEach(el=>{el.disabled=true;el.setAttribute('aria-pressed',String(el===btn))})
-   find('.ab-eyebrow',quiz).textContent='Reto de evidencia · '+(phase+1)*10+'/30 puntos'
+   find('.ab-eyebrow',quiz).textContent='Reto de evidencia · paso '+Math.min(phase+1,2)+' de 2 · +30 XP al terminar'
    if(phase===1){
     message.textContent='Bien. Son horas anualizadas a partir del tiempo medido durante el piloto.'
     review.hidden=false
     find('button',review).focus({preventScroll:true})
    } else {
     message.textContent='Exacto. Tu resumen está listo para compartir.'
+    logro({id:'evidencia:eureka',xp:30,texto:'Leíste la evidencia como gerente',origen:btn,ruta:'equipo'})
     find('.quiz-summary').hidden=false
     find('[data-copy]',quiz).focus({preventScroll:true})
    }
@@ -105,7 +94,8 @@ if(form){
  form.addEventListener('submit',e=>{
   e.preventDefault()
   if(!note.value.trim()){note.setCustomValidity('Describe qué te gustaría conseguir.');note.reportValidity();return}
-  find('#draft-text').textContent='Hola, Andrés. Mi interés es '+reason.selectedOptions[0].textContent.toLocaleLowerCase('es')+'.\n\n'+note.value.trim()
+  const topic=reason.selectedOptions[0].textContent
+  find('#draft-text').textContent='Hola, Andrés. Me interesa '+topic.charAt(0).toLocaleLowerCase('es')+topic.slice(1)+'.\n\n'+note.value.trim()
   form.hidden=true;find('#draft').hidden=false;find('#draft h2').focus()
  })
  find('#edit').onclick=()=>{form.hidden=false;find('#draft').hidden=true;note.focus()}
